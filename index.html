@@ -278,6 +278,20 @@ tr:last-child td{border-bottom:0}
 @media (max-width:640px){.hl-bar{grid-template-columns:1fr 1fr}.hl-bar input{grid-column:1/-1}.hl-grid{grid-template-columns:1fr}}
 
 @media (max-width:560px){.logo .mono{height:32px}}
+
+/* tarih · saat · uçuş no tek satır; ek hizmetler masaüstünde kompakt */
+.row3{grid-template-columns:1.25fr 1fr 1.1fr}
+.row3 .field label{white-space:nowrap}
+.row3 .field .opt{display:none}
+.row3 .field input{font-size:14.5px}
+@media (min-width:561px){
+ .ex{display:grid;grid-template-columns:auto 1fr;column-gap:9px;row-gap:1px;align-items:center;text-align:left;padding:8px 24px 8px 10px}
+ .ex .ei{grid-row:1/3;font-size:21px}
+ .ex .en{font-size:12.5px;align-self:end}
+ .ex .ep{align-self:start}
+ .ex-free{margin-top:8px}
+}
+@media (max-width:560px){.row3{grid-template-columns:1fr 1fr;row-gap:0}.row3 .field:first-child{grid-column:1/-1}}
 </style>
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <meta property="og:image" content="https://tuncviptransfer.com/assets/arac-otel.jpg"><meta property="og:url" content="https://tuncviptransfer.com/"><meta property="og:title" content="Tunç VIP Transfer – Antalya & Muğla"><link rel="canonical" href="https://tuncviptransfer.com/">
@@ -319,11 +333,11 @@ tr:last-child td{border-bottom:0}
         <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span data-i="calc_to"></span></label>
         <input autocomplete="off" data-ph="calc_ph"><div class="dd"></div>
       </div>
-      <div class="row">
+      <div class="row row3">
         <div class="field"><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span data-i="b_date"></span><span class="req" aria-hidden="true">*</span></label><input type="date" id="b-date" required aria-required="true"><div class="errmsg" data-i="b_date_req" role="alert"></div></div>
         <div class="field"><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span data-i="b_time"></span><span class="opt" data-i="b_opt"></span></label><input type="time" id="b-time" step="300"></div>
+        <div class="field"><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M10.5 13.5 4 11l1.5-1.5 6.5 1 4-4.5c1-1 2.6-1.3 3.2-.7s.3 2.2-.7 3.2l-4.5 4 1 6.5L13.5 21 11 14.5"/></svg><span data-i="b_flight"></span><span class="opt" data-i="b_opt"></span></label><input id="b-flight" autocomplete="off" autocapitalize="characters" maxlength="10" placeholder="TK 2412"></div>
       </div>
-      <div class="field"><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M10.5 13.5 4 11l1.5-1.5 6.5 1 4-4.5c1-1 2.6-1.3 3.2-.7s.3 2.2-.7 3.2l-4.5 4 1 6.5L13.5 21 11 14.5"/></svg><span data-i="b_flight"></span><span class="opt" data-i="b_opt"></span></label><input id="b-flight" autocomplete="off" autocapitalize="characters" maxlength="10" placeholder="TK 2412"></div>
       <div class="row">
         <div class="field"><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2 .6 3.2 2.5 3.5 5.5"/></svg><span data-i="b_pax"></span></label><select id="b-pax"></select></div>
         <div class="seg" id="trip" style="margin-bottom:10px"><button class="on" data-t="1" data-i="trip_one"></button><button data-t="2" data-i="trip_rt"></button></div>
