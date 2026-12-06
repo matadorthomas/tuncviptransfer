@@ -63,6 +63,9 @@ h1{font-size:clamp(30px,5vw,44px);font-weight:800;margin:12px 0 6px;letter-spaci
 .dd .opt{padding:9px 14px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:600}
 .dd .opt small{color:#7a8796;white-space:nowrap;font-weight:500}
 .dd .opt:hover,.dd .opt.act{background:#f6ece1}
+.dd .opt.reg{border-top:1px solid #eef1f4;font-weight:800}
+.dd .opt.sub{padding:6px 14px 6px 30px;font-size:13.5px;font-weight:500}
+[dir=rtl] .dd .opt.sub{padding:6px 30px 6px 14px}
 .dd .none{padding:12px 14px;color:#7a8796;font-size:13.5px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .seg{display:flex;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:10px}
@@ -925,6 +928,18 @@ function calc(){
   $("#book").disabled=false;
 }
 
+/* Boş aramada her bölgenin altında gösterilecek "en bilinen" oteller (bölge başına TOP_N).
+   Puan: tanınmış zincir/otel adı (ÜNLÜ listesi), yıldız, tür, haritada kayıtlı olması, Rusça adı bulunması.
+   Listeye ad parçası ekleyip çıkararak öne çıkanları değiştirebilirsiniz (küçük harf, Türkçe karakter yok). */
+const TOP_N=10;
+const UNLU=["titanic","delphin","royal wings","kremlin palace","concorde","topkapi palace","royal holiday","barut","akra","rixos","regnum","maxx royal","gloria","calista","kaya palazzo","voyage","cornelia","susesi","ela excellence","ela quality","sueno","papillon","adam eve","lykia world","spice","nirvana","club mega saray","limak","ic hotels","pine beach","club tuana","bellis","crystal","magic life","ali bey","sunis","side star","kamelya","side crown","sentido","fame","port nature","kirman","kimeros","ozkaymak","club med","sherwood","doubletree","double tree","orange county","amara","mirage park","dosinia","akka","euphoria","phaselis","granada","justiniano","alaiye","alaaddin","utopia","long beach","eftalia","hilton","hillside","tuvana","alp pasa","letoonia","garcia","liberty","sundia","club belcekiz","jiva","robinson","tui","tt hotels","le chic","d-resort","swissotel","green forest","yacht classic","ramada","radisson","kempinski","selectum","cullinan","arcanus","hemera","asteria","port river","mc arancia","senza","haydarpasha","nashira","marriott","sheraton","alla turca","seven seas"];
+const fold=s=>s.toLocaleLowerCase("tr").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i").replace(/&/g," ").replace(/\s+/g," ");
+const hotelScore=([h,r,la,lo,ru,inf])=>{const st=+((/(\d)★/.exec(inf||"")||[])[1]||0), ty=(inf||"").toLocaleLowerCase("tr"), f=fold(h);
+  return (UNLU.some(u=>f.includes(u))?25:0)+st*10+(/tatil köyü|^otel/.test(ty)?4:0)-(/pansiyon|kamping|apart/.test(ty)?6:0)+(la!=null?3:0)+(ru?3:0)-(h.length>40?3:0);};
+let TOP_BY_REG=null;
+const topByReg=()=>TOP_BY_REG||(TOP_BY_REG=(()=>{const m={};HOTELS.forEach((h,i)=>(m[h[1]]=m[h[1]]||[]).push([hotelScore(h),i]));
+  Object.keys(m).forEach(r=>{const seen=[];m[r]=m[r].sort((a,b)=>b[0]-a[0]||HOTELS[a[1]][0].localeCompare(HOTELS[b[1]][0],"tr"))
+    .filter(([,i])=>{const k=fold(HOTELS[i][0]).replace(/[^a-z0-9]/g,"").slice(0,12); if(seen.includes(k))return false; seen.push(k);return true;}).slice(0,TOP_N).map(x=>"h:"+x[1]);});return m;})());
 function combo(root,setter){
   const inp=root.querySelector("input"), dd=root.querySelector(".dd");
   let act=-1, shown=[];
@@ -947,6 +962,14 @@ function combo(root,setter){
     const best=a=>a.length?rank(a[0]):-1;
     const dyn=[["hotel",hot],["rest",rst],["poi",poi]].sort((a,b)=>best(b[1])-best(a[1])).map(x=>x[0]);
     shown=[];let html="";
+    if(!q){ // boş arama: havalimanları, sonra her bölge + altında en bilinen otelleri, sonra gezi noktaları
+      const by=Object.fromEntries(items().map(i=>[i.key,i])), top=topByReg(), opt=(i,c,sub)=>{shown.push(i);html+=`<div class="opt${c}" data-k="${shown.length-1}"><span>${i.label}</span>${sub?`<small>${sub}</small>`:""}</div>`;};
+      html+=`<div class="grp">${t("g_air")}</div>`; all.filter(i=>i.grp==="air").forEach(i=>opt(i,""));
+      html+=`<div class="grp">${t("g_reg")} · ${t("g_hotel")}</div>`;
+      all.filter(i=>i.grp==="reg").forEach(i=>{opt(i," reg"); (top[i.key]||[]).forEach(k=>{const h=by[k]; if(h) opt(h," sub",tInf(HOTELS[+k.slice(2)][5]))});});
+      html+=`<div class="grp">${t("g_sight")}</div>`; all.filter(i=>i.grp==="sight").forEach(i=>opt(i,""));
+      dd.innerHTML=html;act=-1;dd.classList.add("open");return;
+    }
     (q?["reg","air","sight"]:["air","reg","sight"]).concat(dyn).forEach(g=>{
       const gi=all.filter(i=>i.grp===g); if(!gi.length) return;
       html+=`<div class="grp">${t("g_"+g)}</div>`;
