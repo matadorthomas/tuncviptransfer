@@ -1,0 +1,31 @@
+name: TCMB kur
+
+on:
+  schedule:
+    - cron: "50 12 * * 1-5"   # hafta içi 15:50 (TSİ) – TCMB yayımından sonra
+    - cron: "15 5 * * *"      # her gün 08:15 (TSİ) – yedek kontrol
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: kur
+
+jobs:
+  kur:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: TCMB kurunu al
+        run: python3 scripts/kur.py
+      - name: Değiştiyse kaydet
+        run: |
+          if git diff --quiet -- kur.json && git ls-files --error-unmatch kur.json >/dev/null 2>&1; then
+            echo "Kur değişmedi."; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add kur.json
+          git commit -m "TCMB kuru güncellendi ($(python3 -c 'import json;print(json.load(open("kur.json"))["tarih"])'))"
+          git push

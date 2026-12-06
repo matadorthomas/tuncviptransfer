@@ -100,6 +100,12 @@ h1{font-size:clamp(30px,5vw,44px);font-weight:800;margin:12px 0 6px;letter-spaci
 .result .v{font-size:32px;font-weight:800;color:var(--bronze2);line-height:1.15}
 .result .km .v{font-size:20px;color:#fff;text-align:right}
 .result .eur{font-size:12.5px;color:var(--mut)}
+.result .km .v{white-space:nowrap}
+.pv{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cursw{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px;background:rgba(255,255,255,.05)}
+.cursw button{border:0;background:none;color:var(--mut);font:800 13px/1 Manrope,sans-serif;width:30px;height:26px;border-radius:999px;cursor:pointer}
+.cursw button.on{background:var(--bronze2);color:#14202e}
+.cursw button:focus-visible{outline:2px solid var(--bronze2);outline-offset:1px}
 .vnote{display:flex;gap:8px;align-items:flex-start;margin:2px 0 12px;padding:9px 11px;border-radius:12px;background:rgba(227,192,143,.08);border:1px solid rgba(227,192,143,.22);font-size:12.5px;line-height:1.45;color:#d9cbb8}
 .vnote svg{flex:none;width:15px;height:15px;margin-top:1px;color:var(--bronze2)}
 .note{font-size:11.5px;color:var(--mut);padding:2px 6px 12px;line-height:1.45}
@@ -349,7 +355,7 @@ tr:last-child td{border-bottom:0}
         <div class="ex-free"><span class="fl" data-i="ex_free"></span><span class="fc">📶 <span data-i="ex_wifi"></span></span><span class="fc">🎬 Netflix</span><span class="fc">▶️ YouTube Premium</span></div>
       </div>
       <div class="result">
-        <div><div class="k" data-i="res_price"></div><div class="v" id="price">—</div><div class="eur" id="eur"></div><div class="eur" id="exsum"></div></div>
+        <div><div class="k" data-i="res_price"></div><div class="pv"><div class="v" id="price">—</div><div class="cursw" id="cursw" role="group" aria-label="€ / ₺ / $"><button type="button" data-c="EUR">€</button><button type="button" data-c="TRY">₺</button><button type="button" data-c="USD">$</button></div></div><div class="eur" id="eur"></div><div class="eur" id="exsum"></div></div>
         <div class="km"><div class="k" data-i="res_km"></div><div class="v" id="km">—</div></div>
       </div>
       <p class="vnote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.2"/></svg><span data-i="veh_note"></span></p>
@@ -551,7 +557,9 @@ const CONFIG = {
   // Ek hizmetler (talep başına, € – fiyata eklenir). Fiyatı buradan değiştirebilirsiniz.
   EKSTRA: { champ: 40, wine: 40, flower: 40, ps5: 10 },
   EKSTRA_KISI: { snack: 5, soft: 5 },   // kişi başı ek hizmetler (€ × kişi sayısı)
-  TRY_PER_EUR: 0,            // >0 yazarsanız fiyatın altında yaklaşık TL karşılığı da gösterilir (ör. 50)
+  // Kur: kur.json (GitHub Actions her gün TCMB'den günceller). Dosya okunamazsa bu yedek kur kullanılır.
+  KUR_YEDEK: { tarih: "04.12.2026", EUR: 54.9838, USD: 50.8999 },
+  TL_YUVARLA: 100,           // TL fiyatlar bir üst 100 ₺'ye yuvarlanır
   // Antalya (Kaleiçi, pos 0) ↔ Fethiye (pos -296) iç yolu (Korkuteli, D350): ~200 km. Sahil yolundan kısaysa bu kullanılır.
   KISAYOL: { A: 0, B: -296, KM: 200 },
   MIN_KM: 5,                 // Aynı bölge içi transferlerde en az km
@@ -1056,6 +1064,8 @@ Object.assign(T,NEWL);
 (function(){const PLN={"ro": {"AYT": "Aeroportul Antalya (AYT)", "GZP": "Aeroportul Gazipaşa-Alanya (GZP)", "DLM": "Aeroportul Dalaman (DLM)", "kaleici": "Orașul vechi Antalya (Kaleiçi)", "saklikent": "Defileul Saklıkent", "iztuzu": "Plaja İztuzu (plaja țestoaselor)", "duden": "Cascadele Düden", "perge": "Perge (oraș antic)", "aspendos": "Aspendos (teatru)", "koprulu": "Canionul Köprülü"}, "lv": {"AYT": "Antālijas lidosta (AYT)", "GZP": "Gazipašas-Alanjas lidosta (GZP)", "DLM": "Dalamanas lidosta (DLM)", "kaleici": "Antālijas vecpilsēta (Kaleiçi)", "saklikent": "Saklıkent aiza", "iztuzu": "İztuzu pludmale (bruņurupuču pludmale)", "duden": "Düden ūdenskritumi", "perge": "Perge (antīkā pilsēta)", "aspendos": "Aspendos (teātris)", "koprulu": "Köprülü kanjons"}, "et": {"AYT": "Antalya lennujaam (AYT)", "GZP": "Gazipaşa-Alanya lennujaam (GZP)", "DLM": "Dalamani lennujaam (DLM)", "kaleici": "Antalya vanalinn (Kaleiçi)", "saklikent": "Saklıkenti kuristik", "iztuzu": "İztuzu rand (kilpkonnarand)", "duden": "Düdeni kosed", "perge": "Perge (antiikne linn)", "aspendos": "Aspendos (teater)", "koprulu": "Köprülü kanjon"}, "pl": {"AYT": "Lotnisko Antalya (AYT)", "GZP": "Lotnisko Gazipaşa-Alanya (GZP)", "DLM": "Lotnisko Dalaman (DLM)", "kaleici": "Stare Miasto w Antalyi (Kaleiçi)", "saklikent": "Wąwóz Saklıkent", "iztuzu": "Plaża İztuzu (plaża żółwi)", "duden": "Wodospady Düden", "perge": "Perge (starożytne miasto)", "aspendos": "Aspendos (teatr)", "koprulu": "Kanion Köprülü"}, "zgh": {"AYT": "ⵍⵎⴰⵟⴰⵔ ⵏ Antalya (AYT)", "GZP": "ⵍⵎⴰⵟⴰⵔ ⵏ Gazipaşa-Alanya (GZP)", "DLM": "ⵍⵎⴰⵟⴰⵔ ⵏ Dalaman (DLM)", "kaleici": "Antalya – Kaleiçi", "saklikent": "Saklıkent", "iztuzu": "İztuzu", "duden": "Düden", "perge": "Perge", "aspendos": "Aspendos", "koprulu": "Köprülü"}, "uk": {"AYT": "Аеропорт Анталії (AYT)", "GZP": "Аеропорт Газіпаша-Аланія (GZP)", "kaleici": "Анталія, Старе місто (Калеїчі)", "konyaalti": "Коньяалти", "lara": "Лара", "kundu": "Кунду", "kadriye": "Кадріє", "belek": "Белек", "bogazkent": "Богазкент", "kumkoy": "Сіде – Кумкьой", "side": "Сіде", "manavgat": "Манавгат", "kizilagac": "Кизилагач", "kizilot": "Кизилот", "okurcalar": "Окурджалар", "avsallar": "Авсаллар", "konakli": "Конакли", "alanya": "Аланія", "mahmutlar": "Махмутлар", "kargicak": "Каргиджак", "gazipasa": "Газіпаша", "beldibi": "Бельдібі", "goynuk": "Гьойнюк", "kemer": "Кемер", "camyuva": "Чам’юва", "tekirova": "Текірова", "olympos": "Олімпос / Чирали", "finike": "Фініке", "demre": "Демре", "kas": "Каш", "kalkan": "Калкан", "DLM": "Аеропорт Даламан (DLM)", "fethiye": "Фетхіє", "calis": "Чалиш", "oludeniz": "Олюдениз", "hisaronu": "Хісарьоню / Оваджик", "kayakoy": "Каякьой", "faralya": "Фаралья / Кабак", "yaniklar": "Яниклар", "gocek": "Гьоджек", "dalaman": "Даламан", "sarigerme": "Саригерме", "ortaca": "Ортаджа", "dalyan": "Дальян", "koycegiz": "Кьойджегіз", "saklikent": "Каньйон Саклікент", "iztuzu": "Пляж Ізтузу (черепаховий пляж)", "duden": "Водоспад Дюден", "perge": "Перге (античне місто)", "aspendos": "Аспендос (театр)", "koprulu": "Каньйон Кьопрюлю"}};
  PLACES.forEach(p=>["ro", "uk", "lv", "et", "pl", "zgh"].forEach(l=>{p.n[l]=(PLN[l]&&PLN[l][p.id])||p.n.en||p.n.tr}));})();
 Object.assign(POI_KIND,{"ro": {"museum": "Muzeu", "theme": "Atracție", "history": "Sit antic", "beach": "Plajă", "nature": "Natură", "dayuse": "Facilitate de zi", "marina": "Port de agrement / port", "mall": "Centru comercial", "hospital": "Spital", "bus": "Autogară", "golf": "Teren de golf", "stadium": "Stadion", "cable": "Telecabină"}, "uk": {"museum": "Музей", "theme": "Розваги", "history": "Антична пам’ятка", "beach": "Пляж", "nature": "Природа", "dayuse": "Денний комплекс", "marina": "Марина / порт", "mall": "Торговий центр", "hospital": "Лікарня", "bus": "Автовокзал", "golf": "Гольф-поле", "stadium": "Стадіон", "cable": "Канатна дорога"}, "lv": {"museum": "Muzejs", "theme": "Atrakcija", "history": "Antīkā vieta", "beach": "Pludmale", "nature": "Daba", "dayuse": "Dienas atpūtas vieta", "marina": "Jahtu osta / osta", "mall": "Tirdzniecības centrs", "hospital": "Slimnīca", "bus": "Autoosta", "golf": "Golfa laukums", "stadium": "Stadions", "cable": "Trošu ceļš"}, "et": {"museum": "Muuseum", "theme": "Vaatamisväärsus", "history": "Antiikne paik", "beach": "Rand", "nature": "Loodus", "dayuse": "Päevakülastuse koht", "marina": "Jahisadam / sadam", "mall": "Kaubanduskeskus", "hospital": "Haigla", "bus": "Bussijaam", "golf": "Golfiväljak", "stadium": "Staadion", "cable": "Köisraudtee"}, "pl": {"museum": "Muzeum", "theme": "Atrakcja", "history": "Stanowisko antyczne", "beach": "Plaża", "nature": "Przyroda", "dayuse": "Obiekt dzienny", "marina": "Marina / port", "mall": "Centrum handlowe", "hospital": "Szpital", "bus": "Dworzec autobusowy", "golf": "Pole golfowe", "stadium": "Stadion", "cable": "Kolejka linowa"}, "zgh": {"museum": "ⴰⵎⵓⵣⵉ", "theme": "ⴰⴷⵖⴰⵔ ⵏ ⵓⵙⵓⵔⴼ", "history": "ⴰⴷⵖⴰⵔ ⴰⵇⴷⵉⵎ", "beach": "ⵍⴱⵃⵔ", "nature": "ⵜⴰⴳⴰⵎⴰ", "dayuse": "ⴰⴷⵖⴰⵔ ⵏ ⵡⴰⵙⵙ", "marina": "ⵍⵎⵔⵙⴰ", "mall": "ⴰⵙⵓⵇ", "hospital": "ⴰⵙⴳⵏⴼ", "bus": "ⵍⵎⵃⵟⵟⴰ", "golf": "Golf", "stadium": "ⴰⵙⵜⴰⴷ", "cable": "ⵜⵉⵍⵉⴼⵉⵔⵉⴽ"}});
+const KURT={"tr": {"kur_src": "TCMB kuru, {d}"}, "de": {"kur_src": "Kurs der türk. Zentralbank, {d}"}, "ru": {"kur_src": "Курс ЦБ Турции, {d}"}, "en": {"kur_src": "CBRT rate, {d}"}, "no": {"kur_src": "Kurs fra Tyrkias sentralbank, {d}"}, "sv": {"kur_src": "Kurs från Turkiets centralbank, {d}"}, "fi": {"kur_src": "Turkin keskuspankin kurssi, {d}"}, "da": {"kur_src": "Kurs fra Tyrkiets centralbank, {d}"}, "zh": {"kur_src": "土耳其央行汇率，{d}"}, "ja": {"kur_src": "トルコ中央銀行レート、{d}"}, "ko": {"kur_src": "터키 중앙은행 환율, {d}"}, "ar": {"kur_src": "سعر البنك المركزي التركي، {d}"}, "es": {"kur_src": "Cambio del Banco Central de Turquía, {d}"}, "fr": {"kur_src": "Taux de la Banque centrale de Turquie, {d}"}, "it": {"kur_src": "Cambio Banca centrale turca, {d}"}, "pt": {"kur_src": "Câmbio do Banco Central da Turquia, {d}"}, "ro": {"kur_src": "Cursul Băncii Centrale a Turciei, {d}"}, "uk": {"kur_src": "Курс ЦБ Туреччини, {d}"}, "lv": {"kur_src": "Turcijas CB kurss, {d}"}, "et": {"kur_src": "Türgi keskpanga kurss, {d}"}, "pl": {"kur_src": "Kurs banku centralnego Turcji, {d}"}};
+Object.entries(KURT).forEach(([l,o])=>{if(T[l])Object.assign(T[l],o)});
 const LOCALE={de:"de-DE",ru:"ru-RU",en:"en-GB",tr:"tr-TR",no:"nb-NO",sv:"sv-SE",fi:"fi-FI",da:"da-DK",zh:"zh-CN",ja:"ja-JP",ko:"ko-KR",ar:"ar-u-nu-latn",es:"es-ES",fr:"fr-FR",it:"it-IT",pt:"pt-PT",ro:"ro-MD",uk:"uk-UA",lv:"lv-LV",et:"et-EE",pl:"pl-PL",zgh:"zgh-MA"};
 
 /* ================== MANTIK ================== */
@@ -1097,27 +1107,39 @@ function km(a,b){
   const d=Math.min(Math.abs(pa-pb),via)+(a.place.id===b.place.id?0:a.place.spur+b.place.spur);
   return Math.max(CONFIG.MIN_KM,Math.round(d));
 }
+let KUR=Object.assign({},CONFIG.KUR_YEDEK);
+let PB=(()=>{try{return localStorage.getItem("pb")||"EUR"}catch(e){return "EUR"}})(); if(!["EUR","TRY","USD"].includes(PB))PB="EUR";
+const PB_SYM={EUR:"€",TRY:"₺",USD:"$"};
+// € tutarı seçili para birimine çevirir: TL bir üst TL_YUVARLA'ya, $ en yakın 1'e yuvarlanır
+function conv(eur,pb){pb=pb||PB;if(pb==="TRY"){const R=CONFIG.TL_YUVARLA||100;return Math.ceil(eur*KUR.EUR/R-1e-9)*R;}if(pb==="USD")return Math.round(eur*KUR.EUR/KUR.USD);return eur;}
+const money=(eur,pb)=>fmt(conv(eur,pb),pb||PB);
+function setPB(c){PB=c;try{localStorage.setItem("pb",c)}catch(e){}document.querySelectorAll("#cursw button").forEach(b=>b.classList.toggle("on",b.dataset.c===c));
+  const lc=document.getElementById("langCode");if(lc)lc.textContent=lang.toUpperCase()+" / "+PB_SYM[c];
+  if(typeof calc==="function"){calc();table();}}
+fetch("kur.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(k=>{if(k&&k.EUR>1&&k.USD>1){KUR=k;if(typeof calc==="function"){calc();table();}}}).catch(()=>{});
 const fmt=(n,cur)=>new Intl.NumberFormat(LOCALE[lang],{style:"currency",currency:cur,currencyDisplay:"narrowSymbol",maximumFractionDigits:0}).format(n);
 
 const exPax=()=>+(document.getElementById("b-pax")||{}).value||1;
 const exPP=k=>(CONFIG.EKSTRA_KISI||{})[k];
 const exCost=k=>exPP(k)?exPP(k)*exPax():CONFIG.EKSTRA[k];
 const extrasSel=()=>[...document.querySelectorAll('.ex input:checked')].map(i=>i.value).filter(k=>(CONFIG.EKSTRA||{})[k]||exPP(k));
-function exPrices(){document.querySelectorAll('.ex .ep').forEach(b=>{const k=b.dataset.ex;b.textContent=exPP(k)?"+"+fmt(exPP(k),"EUR")+" / "+t("ex_pp"):"+"+fmt(CONFIG.EKSTRA[k],"EUR");});}
+function exPrices(){document.querySelectorAll('.ex .ep').forEach(b=>{const k=b.dataset.ex;b.textContent=exPP(k)?"+"+money(exPP(k))+" / "+t("ex_pp"):"+"+money(CONFIG.EKSTRA[k]);});}
+let lastEur=0;
 function calc(){
   exPrices();
   const d=km(from,to);
   cur=tariff(from,to); $("#note").textContent=noteText();
-  if(d==null){$("#price").textContent="—";$("#km").textContent="—";$("#eur").textContent="";$("#book").disabled=true;return;}
+  if(d==null){lastEur=0;$("#price").textContent="—";$("#km").textContent="—";$("#eur").textContent="";$("#book").disabled=true;return;}
   const total=d*trip, pax=+(document.getElementById("b-pax")||{}).value||0, K=CONFIG.KALABALIK, R=CONFIG.FORMULA.YUVARLA;
   let price=priceFor(d,trip,cur);
   if(K&&pax>K.KISI_UST) price=Math.round(price*K.KAT/R)*R;
   const ex=extrasSel(), exSum=ex.reduce((a,k)=>a+exCost(k),0);
   price+=exSum;
-  $("#exsum").textContent=exSum?"+"+fmt(exSum,"EUR")+" · "+t("ex_inc"):"";
+  $("#exsum").textContent=exSum?"+"+money(exSum)+" · "+t("ex_inc"):"";
   $("#km").textContent=total+" km";
-  $("#price").textContent=fmt(price,"EUR");
-  $("#eur").textContent=CONFIG.TRY_PER_EUR>0?"≈ "+fmt(price*CONFIG.TRY_PER_EUR,"TRY"):"";
+  lastEur=price;
+  $("#price").textContent=money(price);
+  $("#eur").textContent=PB==="EUR"?"":"= "+fmt(price,"EUR")+" · "+t("kur_src").replace("{d}",KUR.tarih||"");
   $("#book").disabled=false;
 }
 
@@ -1200,7 +1222,7 @@ function table(){
   const ids=["kaleici","konyaalti","lara","kundu","belek","kadriye","side","manavgat","okurcalar","avsallar","alanya","mahmutlar","beldibi","kemer","tekirova","olympos","kas","kalkan"];
   $("#rtable").innerHTML=ids.map(id=>{
     const it=items().find(i=>i.key===id), d=km(air,it), p=priceFor(d,1,tariff(air,it));
-    return `<tr data-id="${id}"><td><b>${it.label}</b></td><td>${d} km</td><td><b>${fmt(p,"EUR")}</b>${CONFIG.TRY_PER_EUR>0?`<br><small style="color:var(--muted)">≈ ${fmt(p*CONFIG.TRY_PER_EUR,"TRY")}</small>`:""}</td></tr>`;
+    return `<tr data-id="${id}"><td><b>${it.label}</b></td><td>${d} km</td><td><b>${money(p)}</b></td></tr>`;
   }).join("");
   $("#rtable").querySelectorAll("tr").forEach(tr=>tr.onclick=()=>{
     cFrom.set(air);cTo.set(items().find(i=>i.key===tr.dataset.id));calc();$("#calc").scrollIntoView({behavior:"smooth",block:"center"})});
@@ -1214,7 +1236,7 @@ $("#book").onclick=()=>{
   const lines=[t("wa_hi"),"",
     `${t("calc_from")}: ${from.label}`,`${t("calc_to")}: ${to.label}`,
     `${t("wa_trip")}: ${trip===2?t("trip_rt"):t("trip_one")} · ${$("#km").textContent}`,
-    `${t("wa_price")}: ${$("#price").textContent}`];
+    `${t("wa_price")}: ${fmt(lastEur,"EUR")}${PB!=="EUR"?` (≈ ${money(lastEur)} · ${t("kur_src").replace("{d}",KUR.tarih||"")})`:""}`];
   const exs=extrasSel();
   if(exs.length)lines.push(`${t("ex_t")}: ${exs.map(k=>`${k==="ps5"?"PS5":t("ex_"+k)} (${exPP(k)?exPax()+" × "+fmt(exPP(k),"EUR")+" = ":""}+${fmt(exCost(k),"EUR")})`).join(", ")}`);
   const dt=v("b-date")?new Intl.DateTimeFormat(LOCALE[lang],Object.assign({day:"2-digit",month:"2-digit",year:"numeric"},Intl.DateTimeFormat.supportedLocalesOf(LOCALE[lang]).length?{weekday:"short"}:{})).format(new Date(v("b-date")+"T12:00")):"";
@@ -1318,12 +1340,14 @@ document.querySelectorAll("#langs button").forEach(b=>b.onclick=()=>applyLang(b.
 
 cFrom.set(items().find(i=>i.key==="AYT"));
 applyLang(lang);
+document.querySelectorAll("#cursw button").forEach(b=>b.onclick=()=>setPB(b.dataset.c));
+setPB(PB);
 </script>
 <script>
 /* Üst menü: dil açılır menüsü ve hamburger menü */
 (function(){
   const FL={de:"🇩🇪",ru:"🇷🇺",en:"🇬🇧",tr:"🇹🇷",no:"🇳🇴",sv:"🇸🇪",fi:"🇫🇮",da:"🇩🇰",es:"🇪🇸",fr:"🇫🇷",it:"🇮🇹",pt:"🇵🇹",zh:"🇨🇳",ja:"🇯🇵",ko:"🇰🇷",ar:"🇸🇦",ro:"🇲🇩",uk:"🇺🇦",lv:"🇱🇻",et:"🇪🇪",pl:"🇵🇱",zgh:"ⵣ"}, dd=document.getElementById("langDD"), dr=document.getElementById("drawer");
-  const label=()=>{document.getElementById("langFlag").textContent=FL[lang];document.getElementById("langCode").textContent=lang.toUpperCase()+" / €";};
+  const label=()=>{document.getElementById("langFlag").textContent=FL[lang];document.getElementById("langCode").textContent=lang.toUpperCase()+" / "+PB_SYM[PB];};
   document.getElementById("langBtn").onclick=e=>{e.stopPropagation();dr.classList.remove("open");dd.classList.toggle("open")};
   document.getElementById("burger").onclick=e=>{e.stopPropagation();dd.classList.remove("open");dr.classList.toggle("open")};
   document.querySelectorAll("#langs button").forEach(b=>b.addEventListener("click",()=>{label();dd.classList.remove("open")}));
