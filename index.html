@@ -184,6 +184,14 @@ tr:last-child td{border-bottom:0}
 @media (max-width:560px){.feats{grid-template-columns:1fr}.hero{padding-top:100px}.hero-bg{background-position:58% center}th,td{padding:12px}}
 
 .logo .mono{height:40px;width:auto}
+/* 16 dil: menüyü iki sütun yap, RTL düzeltmeleri */
+.lang-menu button{padding:8px 10px;font-size:13.5px;white-space:nowrap}
+.open>.lang-menu,.lang-dd.open .lang-menu{display:grid!important;grid-template-columns:1fr 1fr;gap:2px;min-width:300px}
+[dir=rtl] .lang-menu{right:auto;left:0}
+[dir=rtl] .lang-menu button{text-align:right}
+[dir=rtl] .swap{right:auto;left:28px}
+[dir=rtl] .hl-c{text-align:right}
+
 
 /* Otel listesi */
 #hotels{background:#f3f5f8}
@@ -220,7 +228,7 @@ tr:last-child td{border-bottom:0}
   <div class="hdr-r">
     <div class="lang-dd" id="langDD">
       <button class="pill" id="langBtn" type="button" aria-haspopup="true"><span id="langFlag">🇩🇪</span><span id="langCode">DE / €</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6"/></svg></button>
-      <div class="lang-menu" id="langs"><button data-l="de">🇩🇪 Deutsch</button><button data-l="ru">🇷🇺 Русский</button><button data-l="en">🇬🇧 English</button><button data-l="tr">🇹🇷 Türkçe</button><button data-l="no">🇳🇴 Norsk</button><button data-l="sv">🇸🇪 Svenska</button><button data-l="fi">🇫🇮 Suomi</button><button data-l="da">🇩🇰 Dansk</button></div>
+      <div class="lang-menu" id="langs"><button data-l="de">🇩🇪 Deutsch</button><button data-l="ru">🇷🇺 Русский</button><button data-l="en">🇬🇧 English</button><button data-l="tr">🇹🇷 Türkçe</button><button data-l="no">🇳🇴 Norsk</button><button data-l="sv">🇸🇪 Svenska</button><button data-l="fi">🇫🇮 Suomi</button><button data-l="da">🇩🇰 Dansk</button><button data-l="es">🇪🇸 Español</button><button data-l="fr">🇫🇷 Français</button><button data-l="it">🇮🇹 Italiano</button><button data-l="pt">🇵🇹 Português</button><button data-l="zh">🇨🇳 中文</button><button data-l="ja">🇯🇵 日本語</button><button data-l="ko">🇰🇷 한국어</button><button data-l="ar">🇸🇦 العربية</button></div>
     </div>
     <button class="pill burger" id="burger" type="button" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
@@ -606,7 +614,206 @@ Object.assign(POI_KIND,{
  GZP:{no:"Gazipaşa-Alanya lufthavn (GZP)",sv:"Gazipaşa-Alanya flygplats (GZP)",fi:"Gazipaşa-Alanyan lentokenttä (GZP)",da:"Gazipaşa-Alanya Lufthavn (GZP)"},
  kaleici:{no:"Antalya gamlebyen (Kaleiçi)",sv:"Antalya gamla stan (Kaleiçi)",fi:"Antalyan vanhakaupunki (Kaleiçi)",da:"Antalya gamle bydel (Kaleiçi)"}};
  PLACES.forEach(p=>["no","sv","fi","da"].forEach(l=>{p.n[l]=(ov[p.id]&&ov[p.id][l])||p.n[l]||p.n.en||p.n.tr}));})();
-const LOCALE={de:"de-DE",ru:"ru-RU",en:"en-GB",tr:"tr-TR",no:"nb-NO",sv:"sv-SE",fi:"fi-FI",da:"da-DK"};
+/* ---- Çince, Japonca, Korece, Arapça ---- */
+Object.assign(T,{
+zh:{nav_calc:"价格计算",nav_regions:"价格",nav_faq:"常见问题",nav_contact:"联系我们",nav_vehicle:"车辆",
+hero_title:"安塔利亚专属<em>VIP接送</em>",hero_sub:"从机场直达您的酒店——私密、舒适、价格透明。服务覆盖凯麦尔至阿兰亚的所有酒店。",
+st1:"全天候服务",st2:"德语和俄语",st3:"透明价格",st_h:"个酒店和地点可查询",
+calc_from:"出发地",calc_to:"目的地",calc_ph:"输入酒店或地点…",trip_one:"单程",trip_rt:"往返",res_price:"预估价格",res_km:"距离",
+note:"非约束性估价：每公里{r} €，按车计价（非按人）。最终价格在预订时确认。",
+b_date:"日期",b_time:"时间",b_flight:"航班号",b_pax:"人数",b_name:"姓名",book:"通过WhatsApp发送请求",
+g_air:"机场",g_reg:"地区",g_sight:"游览景点",g_hotel:"酒店",g_rest:"餐厅和海滩俱乐部",g_poi:"景点和休闲",none:"无结果——请选择您酒店所在的地区。",
+how_eb:"服务流程",how_t:"三步完成预订",h1t:"计算价格",h1d:"输入酒店和目的地——立即显示预估价格。",h2t:"通过WhatsApp发送",h2d:"一键发送，您的请求连同全部信息即刻送达。",h3t:"司机等候",h3d:"司机在出口处举牌迎接您。",
+rg_eb:"目的地和价格",rg_t:"从安塔利亚机场出发的热门目的地",rg_p:"单程预估价格。点击任意一行即可载入计算器。",th1:"目的地",th2:"距离",th3:"预估价",tnote:"所有价格均按车计价，费率{r} €/公里。",
+fq_t:"常见问题",q1:"价格如何计算？",a1:"按距离计算：每公里{r} €，按车计价。显示金额为估算价，最终价格在预订时确认。",
+q2:"航班延误怎么办？",a2:"我们会跟踪您的航班并调整接机时间。预订时请提供航班号。",q3:"如何付款？",a3:"费用支付给司机。确认预订时我们会告知具体付款方式。",
+q4:"有儿童座椅吗？",a4:"有，可按需提供婴儿和儿童座椅。请在预订时注明。",q5:"如何找到我的司机？",a5:"司机会在航站楼出口举着写有您姓名的牌子等候。我们会提前通过WhatsApp发送联系方式。",
+ct_eb:"联系我们",ct_t:"有疑问？我们随时为您服务。",ct_p:"请通过WhatsApp联系我们——可使用德语、俄语或英语。",ft:"私人VIP接送 · 安塔利亚 · 凯麦尔 · 贝莱克 · 锡德 · 阿兰亚",
+b1:"举牌接机",b2:"航班跟踪",b3:"按车固定价格",b4:"德语和俄语",
+veh_eb:"我们的车辆",veh_t:"梅赛德斯-奔驰VIP商务车",veh_p:"移动的休息室：手工打造的VIP内饰，让您的假期从机场就开始。",
+v1:"星空顶",v1d:"星空车顶与氛围灯",v2:"真皮座椅",v2d:"舒适的浅色真皮独立座椅",v3:"显示屏",v3d:"大尺寸娱乐屏幕",v4:"触控操作",v4d:"中控台控制面板",v5:"饮品",v5d:"车内提供清凉饮品",v6:"私密性",v6d:"深色车窗和窗帘",
+gal_eb:"图库",gal_t:"车内实拍",vid_play:"观看视频",book_cta:"立即计算价格",
+minf:"最低价格：每程{m}。",east:"从机场前往贝莱克、锡德和阿兰亚方向：每公里{re} €，最低{me}。",
+wa_hi:"您好！我想预订接送服务：",wa_trip:"行程",wa_price:"预估价",wa_gen:"您好！我有一个关于接送的问题。"},
+ja:{nav_calc:"料金計算",nav_regions:"料金",nav_faq:"よくある質問",nav_contact:"お問い合わせ",nav_vehicle:"車両",
+hero_title:"アンタルヤの専用<em>VIP送迎</em>",hero_sub:"空港からホテルまで直行。プライベートで快適、明朗会計。ケメルからアランヤまで全ホテルに対応しています。",
+st1:"24時間対応",st2:"ドイツ語・ロシア語",st3:"明朗な料金",st_h:"件のホテル・スポットに対応",
+calc_from:"出発地",calc_to:"目的地",calc_ph:"ホテル名や場所を入力…",trip_one:"片道",trip_rt:"往復",res_price:"概算料金",res_km:"距離",
+note:"目安料金：1kmあたり{r} €、車両1台あたり（お一人様あたりではありません）。最終料金はご予約時に確定します。",
+b_date:"日付",b_time:"時刻",b_flight:"便名",b_pax:"人数",b_name:"お名前",book:"WhatsAppでリクエスト",
+g_air:"空港",g_reg:"エリア",g_sight:"観光地",g_hotel:"ホテル",g_rest:"レストラン・ビーチクラブ",g_poi:"観光・レジャー",none:"該当なし – ホテルのあるエリアを選択してください。",
+how_eb:"ご利用の流れ",how_t:"3ステップで送迎予約",h1t:"料金を計算",h1d:"ホテルと目的地を入力すると、すぐに概算料金が表示されます。",h2t:"WhatsAppで送信",h2d:"ワンクリックで詳細とともにリクエストが届きます。",h3t:"ドライバーがお待ちしています",h3d:"出口でドライバーがネームボードを持ってお出迎えします。",
+rg_eb:"行き先と料金",rg_t:"アンタルヤ空港からの人気の行き先",rg_p:"片道の概算料金です。行をクリックすると計算機に反映されます。",th1:"行き先",th2:"距離",th3:"概算",tnote:"料金はすべて車両1台あたり、{r} €/km。",
+fq_t:"よくある質問",q1:"料金はどのように計算されますか？",a1:"距離に応じて1kmあたり{r} €、車両1台あたりの料金です。表示金額は概算で、最終料金はご予約時に確定します。",
+q2:"フライトが遅れた場合は？",a2:"フライトを追跡し、お迎え時間を調整します。ご予約時に便名をお知らせください。",q3:"支払い方法は？",a3:"お支払いはドライバーへ直接となります。具体的なお支払い方法は予約確認時にお知らせします。",
+q4:"チャイルドシートはありますか？",a4:"はい、ご要望に応じてベビーシート・チャイルドシートをご用意します。ご予約時にお知らせください。",q5:"ドライバーはどうやって見つければいいですか？",a5:"ターミナル出口でドライバーがお名前入りのボードを持ってお待ちしています。連絡先は事前にWhatsAppでお送りします。",
+ct_eb:"お問い合わせ",ct_t:"ご質問はお気軽にどうぞ。",ct_p:"WhatsAppでご連絡ください（ドイツ語・ロシア語・英語対応）。",ft:"プライベートVIP送迎 · アンタルヤ · ケメル · ベレク · サイド · アランヤ",
+b1:"ネームボードでお出迎え",b2:"フライト追跡",b3:"車両ごとの定額料金",b4:"ドイツ語・ロシア語",
+veh_eb:"私たちの車両",veh_t:"メルセデス・ベンツ VIPバン",veh_p:"走るラウンジ：ハンドメイドのVIPインテリアで、休暇は空港から始まります。",
+v1:"スターライト天井",v1d:"星空のような天井とアンビエントライト",v2:"レザーシート",v2d:"明るいレザーの快適な独立シート",v3:"スクリーン",v3d:"エンターテインメント用の大型スクリーン",v4:"タッチ操作",v4d:"センターコンソールのコントロールパネル",v5:"お飲み物",v5d:"車内でお飲み物をご用意",v6:"プライバシー",v6d:"スモークガラスとカーテン",
+gal_eb:"ギャラリー",gal_t:"車内のご紹介",vid_play:"動画を見る",book_cta:"料金を計算する",
+minf:"最低料金：1回あたり{m}。",east:"空港からベレク、サイド、アランヤ方面：1kmあたり{re} €、最低{me}。",
+wa_hi:"こんにちは！送迎を予約したいです：",wa_trip:"行程",wa_price:"概算料金",wa_gen:"こんにちは！送迎について質問があります。"},
+ko:{nav_calc:"요금 계산",nav_regions:"요금",nav_faq:"자주 묻는 질문",nav_contact:"문의",nav_vehicle:"차량",
+hero_title:"안탈리아 전용 <em>VIP 픽업 서비스</em>",hero_sub:"공항에서 호텔까지 바로 – 프라이빗하고 편안하며 투명한 요금. 케메르부터 알라니아까지 모든 호텔로 모십니다.",
+st1:"24시간 서비스",st2:"독일어 & 러시아어",st3:"투명한 요금",st_h:"개 호텔 및 장소 검색 가능",
+calc_from:"출발",calc_to:"도착",calc_ph:"호텔 또는 장소 입력…",trip_one:"편도",trip_rt:"왕복",res_price:"예상 요금",res_km:"거리",
+note:"참고용 예상 요금: km당 {r} €, 차량 1대 기준(1인 기준 아님). 최종 요금은 예약 시 확정됩니다.",
+b_date:"날짜",b_time:"시간",b_flight:"항공편",b_pax:"인원",b_name:"이름",book:"WhatsApp으로 요청하기",
+g_air:"공항",g_reg:"지역",g_sight:"관광지",g_hotel:"호텔",g_rest:"레스토랑 & 비치클럽",g_poi:"명소 & 레저",none:"검색 결과 없음 – 호텔이 있는 지역을 선택해 주세요.",
+how_eb:"이용 방법",how_t:"3단계로 끝나는 예약",h1t:"요금 계산",h1d:"호텔과 목적지를 입력하면 예상 요금이 바로 표시됩니다.",h2t:"WhatsApp으로 전송",h2d:"클릭 한 번으로 모든 정보와 함께 요청이 전달됩니다.",h3t:"기사가 기다립니다",h3d:"출구에서 기사가 이름표를 들고 맞이합니다.",
+rg_eb:"목적지 & 요금",rg_t:"안탈리아 공항 출발 인기 목적지",rg_p:"편도 예상 요금입니다. 행을 클릭하면 계산기에 반영됩니다.",th1:"목적지",th2:"거리",th3:"예상 요금",tnote:"모든 요금은 차량 1대 기준, {r} €/km.",
+fq_t:"자주 묻는 질문",q1:"요금은 어떻게 계산되나요?",a1:"거리 기준으로 km당 {r} €, 차량 1대 기준입니다. 표시된 금액은 예상 요금이며 최종 요금은 예약 시 확정됩니다.",
+q2:"항공편이 지연되면요?",a2:"항공편을 추적하여 픽업 시간을 조정합니다. 예약 시 항공편 번호를 알려 주세요.",q3:"결제는 어떻게 하나요?",a3:"결제는 기사에게 직접 하시면 됩니다. 결제 방법은 예약 확정 시 안내해 드립니다.",
+q4:"카시트가 있나요?",a4:"네, 요청 시 유아용 및 어린이용 카시트를 준비해 드립니다. 예약 시 말씀해 주세요.",q5:"기사는 어떻게 찾나요?",a5:"터미널 출구에서 기사가 이름표를 들고 기다립니다. 연락처는 미리 WhatsApp으로 보내 드립니다.",
+ct_eb:"문의",ct_t:"궁금한 점이 있으신가요? 언제든 문의하세요.",ct_p:"WhatsApp으로 메시지를 보내 주세요 – 독일어, 러시아어 또는 영어로 가능합니다.",ft:"프라이빗 VIP 픽업 · 안탈리아 · 케메르 · 벨렉 · 사이드 · 알라니아",
+b1:"이름표 픽업",b2:"항공편 추적",b3:"차량당 고정 요금",b4:"독일어 & 러시아어",
+veh_eb:"차량 소개",veh_t:"메르세데스-벤츠 VIP 밴",veh_p:"달리는 라운지: 수작업 VIP 인테리어로 공항에서부터 휴가가 시작됩니다.",
+v1:"스타라이트 천장",v1d:"별빛 천장과 무드 조명",v2:"가죽 시트",v2d:"밝은 가죽의 편안한 독립 시트",v3:"스크린",v3d:"엔터테인먼트용 대형 스크린",v4:"터치 컨트롤",v4d:"센터 콘솔 컨트롤 패널",v5:"음료",v5d:"차내 음료 제공",v6:"프라이버시",v6d:"틴팅 유리와 커튼",
+gal_eb:"갤러리",gal_t:"차량 내부 둘러보기",vid_play:"영상 보기",book_cta:"요금 계산하기",
+minf:"최소 요금: 1회 {m}.",east:"공항에서 벨렉, 사이드, 알라니아 방면: km당 {re} €, 최소 {me}.",
+wa_hi:"안녕하세요! 픽업 서비스를 예약하고 싶습니다:",wa_trip:"이동",wa_price:"예상 요금",wa_gen:"안녕하세요! 픽업 서비스에 대해 문의드립니다."},
+ar:{nav_calc:"حاسبة السعر",nav_regions:"الأسعار",nav_faq:"الأسئلة الشائعة",nav_contact:"اتصل بنا",nav_vehicle:"السيارة",
+hero_title:"خدمة <em>نقل VIP</em> خاصة بك في أنطاليا",hero_sub:"من المطار مباشرة إلى فندقك – خدمة خاصة ومريحة وبأسعار واضحة. نخدم جميع الفنادق من كيمر إلى ألانيا.",
+st1:"خدمة على مدار الساعة",st2:"الألمانية والروسية",st3:"سعر واضح",st_h:"فندق ومكان في الحاسبة",
+calc_from:"من",calc_to:"إلى",calc_ph:"اكتب اسم الفندق أو المكان…",trip_one:"ذهاب فقط",trip_rt:"ذهاب وعودة",res_price:"السعر التقديري",res_km:"المسافة",
+note:"سعر تقديري غير ملزم: {r} € لكل كم، لكل سيارة (وليس لكل شخص). يتم تأكيد السعر النهائي عند الحجز.",
+b_date:"التاريخ",b_time:"الوقت",b_flight:"رقم الرحلة",b_pax:"عدد الأشخاص",b_name:"الاسم",book:"أرسل الطلب عبر واتساب",
+g_air:"المطارات",g_reg:"المناطق",g_sight:"وجهات سياحية",g_hotel:"الفنادق",g_rest:"المطاعم ونوادي الشاطئ",g_poi:"معالم وترفيه",none:"لا توجد نتائج – يرجى اختيار المنطقة التي يقع فيها فندقك.",
+how_eb:"كيف تعمل الخدمة",how_t:"ثلاث خطوات للحجز",h1t:"احسب السعر",h1d:"أدخل الفندق والوجهة – يظهر السعر التقديري فورًا.",h2t:"أرسل عبر واتساب",h2d:"بنقرة واحدة يصلنا طلبك مع جميع التفاصيل.",h3t:"السائق بانتظارك",h3d:"يستقبلك السائق عند المخرج بلوحة تحمل اسمك.",
+rg_eb:"الوجهات والأسعار",rg_t:"وجهات شائعة من مطار أنطاليا",rg_p:"أسعار تقديرية لاتجاه واحد. انقر على أي صف لنقله إلى الحاسبة.",th1:"الوجهة",th2:"المسافة",th3:"السعر التقديري",tnote:"جميع الأسعار لكل سيارة، {r} €/كم.",
+fq_t:"الأسئلة الشائعة",q1:"كيف يتم حساب السعر؟",a1:"حسب المسافة: {r} € لكل كيلومتر، لكل سيارة. المبلغ المعروض تقديري، ويتم تأكيد السعر النهائي عند الحجز.",
+q2:"ماذا لو تأخرت رحلتي؟",a2:"نتابع رحلتك ونعدّل موعد الاستقبال. يرجى ذكر رقم الرحلة عند الحجز.",q3:"كيف أدفع؟",a3:"يتم الدفع للسائق. سنبلغك بطرق الدفع المتاحة عند تأكيد الحجز.",
+q4:"هل تتوفر مقاعد للأطفال؟",a4:"نعم، تتوفر مقاعد للرضع والأطفال عند الطلب. يرجى ذكر ذلك عند الحجز.",q5:"كيف أجد السائق؟",a5:"ينتظرك السائق عند مخرج صالة الوصول بلوحة تحمل اسمك. ستصلك بيانات التواصل مسبقًا عبر واتساب.",
+ct_eb:"اتصل بنا",ct_t:"لديك سؤال؟ نحن هنا لمساعدتك.",ct_p:"راسلنا عبر واتساب – بالألمانية أو الروسية أو الإنجليزية.",ft:"نقل VIP خاص · أنطاليا · كيمر · بيليك · سيده · ألانيا",
+b1:"استقبال بلوحة الاسم",b2:"متابعة الرحلة",b3:"سعر ثابت لكل سيارة",b4:"الألمانية والروسية",
+veh_eb:"سيارتنا",veh_t:"مرسيدس-بنز VIP فان",veh_p:"صالة متنقلة: تصميم داخلي VIP مصنوع يدويًا لتبدأ عطلتك من المطار.",
+v1:"سقف النجوم",v1d:"سقف بإضاءة النجوم وإضاءة محيطية",v2:"مقاعد جلدية",v2d:"مقاعد فردية مريحة من الجلد الفاتح",v3:"شاشة",v3d:"شاشة كبيرة للترفيه",v4:"تحكم باللمس",v4d:"لوحة تحكم في الكونسول الأوسط",v5:"مشروبات",v5d:"مشروبات منعشة على متن السيارة",v6:"خصوصية",v6d:"زجاج معتم وستائر",
+gal_eb:"معرض الصور",gal_t:"لمحة من داخل سيارتنا",vid_play:"شاهد الفيديو",book_cta:"احسب السعر الآن",
+minf:"الحد الأدنى للسعر: {m} لكل رحلة.",east:"من المطار باتجاه بيليك وسيده وألانيا: {re} € لكل كم، بحد أدنى {me}.",
+wa_hi:"مرحبًا! أود حجز خدمة نقل:",wa_trip:"الرحلة",wa_price:"السعر التقديري",wa_gen:"مرحبًا! لدي سؤال بخصوص خدمة النقل."}
+});
+/* fiyat formülü yerine genel cevap (tüm diller) */
+Object.entries({
+ tr:"Fiyat, mesafeye göre araç başına hesaplanır (kişi başı değil). Gösterilen tutar tahminidir; kesin fiyat rezervasyonda onaylanır.",
+ de:"Der Preis richtet sich nach der Entfernung und gilt pro Fahrzeug (nicht pro Person). Der angezeigte Betrag ist ein Richtwert; der Endpreis wird bei der Buchung bestätigt.",
+ ru:"Цена зависит от расстояния и указана за автомобиль (не за человека). Показанная сумма ориентировочная; окончательная цена подтверждается при бронировании.",
+ en:"The price depends on the distance and is per vehicle (not per person). The amount shown is an estimate; the final price is confirmed on booking.",
+ no:"Prisen avhenger av avstanden og gjelder per kjøretøy (ikke per person). Beløpet som vises er et estimat; endelig pris bekreftes ved bestilling.",
+ sv:"Priset beror på avståndet och gäller per fordon (inte per person). Det visade beloppet är en uppskattning; slutpriset bekräftas vid bokning.",
+ fi:"Hinta määräytyy matkan mukaan ja on per ajoneuvo (ei per henkilö). Näytetty summa on arvio; lopullinen hinta vahvistetaan varauksen yhteydessä.",
+ da:"Prisen afhænger af afstanden og gælder pr. køretøj (ikke pr. person). Det viste beløb er et overslag; den endelige pris bekræftes ved booking.",
+ zh:"价格根据距离计算，按车计价（非按人）。显示金额为估算价，最终价格在预订时确认。",
+ ja:"料金は距離に応じて決まり、車両1台あたりの料金です（お一人様あたりではありません）。表示金額は概算で、最終料金はご予約時に確定します。",
+ ko:"요금은 거리에 따라 정해지며 차량 1대 기준입니다(1인 기준 아님). 표시된 금액은 예상 요금이며, 최종 요금은 예약 시 확정됩니다.",
+ ar:"يعتمد السعر على المسافة وهو لكل سيارة (وليس لكل شخص). المبلغ المعروض تقديري، ويتم تأكيد السعر النهائي عند الحجز."
+}).forEach(([l,v])=>{T[l].a1f=v});
+Object.assign(POI_KIND,{
+ zh:{museum:"博物馆",theme:"休闲娱乐",history:"古迹",beach:"海滩",nature:"自然",dayuse:"一日游设施",marina:"码头 / 港口",mall:"购物中心",hospital:"医院",bus:"汽车站",golf:"高尔夫球场",stadium:"体育场",cable:"缆车"},
+ ja:{museum:"博物館",theme:"レジャー・観光",history:"古代遺跡",beach:"ビーチ",nature:"自然",dayuse:"日帰り施設",marina:"マリーナ / 港",mall:"ショッピングモール",hospital:"病院",bus:"バスターミナル",golf:"ゴルフ場",stadium:"スタジアム",cable:"ロープウェイ"},
+ ko:{museum:"박물관",theme:"레저 & 명소",history:"고대 유적",beach:"해변",nature:"자연",dayuse:"데이유즈 시설",marina:"마리나 / 항구",mall:"쇼핑몰",hospital:"병원",bus:"버스 터미널",golf:"골프장",stadium:"경기장",cable:"케이블카"},
+ ar:{museum:"متحف",theme:"ترفيه ومعالم",history:"موقع أثري",beach:"شاطئ",nature:"طبيعة",dayuse:"منشأة يومية",marina:"مرسى / ميناء",mall:"مركز تسوق",hospital:"مستشفى",bus:"محطة حافلات",golf:"ملعب غولف",stadium:"ملعب",cable:"تلفريك"}
+});
+(()=>{const ov={
+ AYT:{zh:"安塔利亚机场 (AYT)",ja:"アンタルヤ空港 (AYT)",ko:"안탈리아 공항 (AYT)",ar:"مطار أنطاليا (AYT)"},
+ GZP:{zh:"加济帕夏-阿兰亚机场 (GZP)",ja:"ガジパシャ・アランヤ空港 (GZP)",ko:"가지파샤-알라니아 공항 (GZP)",ar:"مطار غازي باشا-ألانيا (GZP)"},
+ kaleici:{zh:"安塔利亚老城 (Kaleiçi)",ja:"アンタルヤ旧市街 (Kaleiçi)",ko:"안탈리아 구시가지 (Kaleiçi)",ar:"أنطاليا – البلدة القديمة (Kaleiçi)"}};
+ PLACES.forEach(p=>["zh","ja","ko","ar"].forEach(l=>{p.n[l]=(ov[p.id]&&ov[p.id][l])||p.n[l]||p.n.en||p.n.tr}));})();
+/* ---- İspanyolca, Fransızca, İtalyanca, Portekizce ---- */
+Object.assign(T,{
+es:{nav_calc:"Calcular precio",nav_regions:"Precios",nav_faq:"Preguntas",nav_contact:"Contacto",nav_vehicle:"Vehículo",
+hero_title:"Tu <em>traslado VIP</em> privado en Antalya",hero_sub:"Del aeropuerto directo a tu hotel: privado, cómodo y con precios claros. Cubrimos todos los hoteles desde Kemer hasta Alanya.",
+st1:"Servicio las 24 horas",st2:"Alemán y ruso",st3:"precio claro",st_h:"hoteles y lugares en el calculador",
+calc_from:"Desde",calc_to:"Hasta",calc_ph:"Hotel o lugar…",trip_one:"Solo ida",trip_rt:"Ida y vuelta",res_price:"Precio estimado",res_km:"Distancia",
+note:"Estimación sin compromiso: {r} € por km, por vehículo (no por persona). El precio final se confirma al reservar.",
+b_date:"Fecha",b_time:"Hora",b_flight:"N.º de vuelo",b_pax:"Personas",b_name:"Nombre",book:"Solicitar por WhatsApp",
+g_air:"Aeropuertos",g_reg:"Zonas",g_sight:"Excursiones",g_hotel:"Hoteles",g_rest:"Restaurantes y beach clubs",g_poi:"Lugares de interés y ocio",none:"Sin resultados: elige la zona donde está tu hotel.",
+how_eb:"Cómo funciona",how_t:"Tu traslado en tres pasos",h1t:"Calcula",h1d:"Introduce hotel y destino: el precio aparece al instante.",h2t:"Envía por WhatsApp",h2d:"Con un clic tu solicitud nos llega con todos los detalles.",h3t:"Tu conductor te espera",h3d:"Tu conductor te recibe con un cartel con tu nombre a la salida.",
+rg_eb:"Destinos y precios",rg_t:"Destinos populares desde el aeropuerto de Antalya",rg_p:"Precios estimados solo ida. Haz clic en una fila para cargarla en el calculador.",th1:"Destino",th2:"Distancia",th3:"Estimación",tnote:"Todos los precios por vehículo, tarifa {r} €/km.",
+fq_t:"Preguntas frecuentes",q1:"¿Cómo se calcula el precio?",a1:"Por distancia: {r} € por kilómetro, por vehículo. El importe es una estimación; el precio final se confirma al reservar.",
+a1f:"El precio depende de la distancia y es por vehículo (no por persona). El importe mostrado es una estimación; el precio final se confirma al reservar.",
+q2:"¿Y si mi vuelo se retrasa?",a2:"Seguimos tu vuelo y ajustamos la hora de recogida. Indica tu número de vuelo al reservar.",q3:"¿Cómo pago?",a3:"El pago se hace al conductor. Te indicaremos las formas de pago al confirmar.",
+q4:"¿Tenéis sillas infantiles?",a4:"Sí, sillas para bebés y niños bajo petición. Indícalo al reservar.",q5:"¿Cómo encuentro a mi conductor?",a5:"Tu conductor te espera con un cartel con tu nombre a la salida de la terminal. Recibirás su contacto por WhatsApp con antelación.",
+ct_eb:"Contacto",ct_t:"¿Preguntas? Estamos para ayudarte.",ct_p:"Escríbenos por WhatsApp, en alemán, ruso o inglés.",ft:"Traslado VIP privado · Antalya · Kemer · Belek · Side · Alanya",
+b1:"Recepción con cartel",b2:"Seguimiento del vuelo",b3:"Precio fijo por vehículo",b4:"Alemán y ruso",
+veh_eb:"Nuestro vehículo",veh_t:"Furgoneta VIP Mercedes-Benz",veh_p:"Un salón sobre ruedas: interior VIP artesanal para que tus vacaciones empiecen en el aeropuerto.",
+v1:"Techo estrellado",v1d:"Techo de estrellas e iluminación ambiental",v2:"Asientos de cuero",v2d:"Cómodos asientos individuales de cuero claro",v3:"Pantalla",v3d:"Gran pantalla de entretenimiento",v4:"Control táctil",v4d:"Panel de control en la consola central",v5:"Bebidas",v5d:"Refrescos a bordo",v6:"Privacidad",v6d:"Cristales tintados y cortinas",
+gal_eb:"Galería",gal_t:"Un vistazo a nuestro vehículo",vid_play:"Ver vídeo",book_cta:"Calcula tu precio",
+minf:"Tarifa mínima: {m} por trayecto.",east:"Del aeropuerto hacia Belek, Side y Alanya: {re} € por km, mínimo {me}.",
+wa_hi:"¡Hola! Quiero solicitar un traslado:",wa_trip:"Trayecto",wa_price:"Estimación",wa_gen:"¡Hola! Tengo una pregunta sobre un traslado."},
+fr:{nav_calc:"Calcul du prix",nav_regions:"Tarifs",nav_faq:"FAQ",nav_contact:"Contact",nav_vehicle:"Véhicule",
+hero_title:"Votre <em>transfert VIP</em> privé à Antalya",hero_sub:"De l'aéroport directement à votre hôtel – privé, confortable et à prix transparent. Nous desservons tous les hôtels de Kemer à Alanya.",
+st1:"Service 24 h/24",st2:"Allemand & russe",st3:"tarif transparent",st_h:"hôtels et lieux dans le calculateur",
+calc_from:"Départ",calc_to:"Arrivée",calc_ph:"Hôtel ou lieu…",trip_one:"Aller simple",trip_rt:"Aller-retour",res_price:"Prix estimé",res_km:"Distance",
+note:"Estimation sans engagement : {r} € par km, par véhicule (et non par personne). Le prix final est confirmé à la réservation.",
+b_date:"Date",b_time:"Heure",b_flight:"N° de vol",b_pax:"Personnes",b_name:"Nom",book:"Demander via WhatsApp",
+g_air:"Aéroports",g_reg:"Stations & zones",g_sight:"Excursions",g_hotel:"Hôtels",g_rest:"Restaurants & beach clubs",g_poi:"Sites & loisirs",none:"Aucun résultat – choisissez la zone de votre hôtel.",
+how_eb:"Comment ça marche",how_t:"Votre transfert en trois étapes",h1t:"Calculez",h1d:"Saisissez hôtel et destination – le prix s'affiche aussitôt.",h2t:"Envoyez via WhatsApp",h2d:"Un clic et votre demande nous parvient avec tous les détails.",h3t:"Votre chauffeur vous attend",h3d:"Votre chauffeur vous accueille à la sortie avec une pancarte à votre nom.",
+rg_eb:"Destinations & tarifs",rg_t:"Destinations populaires depuis l'aéroport d'Antalya",rg_p:"Estimations aller simple. Cliquez sur une ligne pour la charger dans le calculateur.",th1:"Destination",th2:"Distance",th3:"Estimation",tnote:"Tous les prix par véhicule, tarif {r} €/km.",
+fq_t:"Questions fréquentes",q1:"Comment le prix est-il calculé ?",a1:"Selon la distance : {r} € par kilomètre, par véhicule. Le montant affiché est une estimation ; le prix final est confirmé à la réservation.",
+a1f:"Le prix dépend de la distance et s'entend par véhicule (et non par personne). Le montant affiché est une estimation ; le prix final est confirmé à la réservation.",
+q2:"Et si mon vol est retardé ?",a2:"Nous suivons votre vol et adaptons l'heure de prise en charge. Indiquez votre numéro de vol lors de la réservation.",q3:"Comment payer ?",a3:"Le paiement se fait auprès du chauffeur. Nous vous indiquerons les modes de paiement à la confirmation.",
+q4:"Avez-vous des sièges enfant ?",a4:"Oui, sièges bébé et enfant sur demande. Merci de le préciser à la réservation.",q5:"Comment trouver mon chauffeur ?",a5:"Votre chauffeur vous attend à la sortie du terminal avec une pancarte à votre nom. Vous recevrez ses coordonnées à l'avance via WhatsApp.",
+ct_eb:"Contact",ct_t:"Des questions ? Nous sommes là pour vous.",ct_p:"Écrivez-nous sur WhatsApp – en allemand, russe ou anglais.",ft:"Transfert VIP privé · Antalya · Kemer · Belek · Side · Alanya",
+b1:"Accueil avec pancarte",b2:"Suivi du vol",b3:"Prix fixe par véhicule",b4:"Allemand & russe",
+veh_eb:"Notre véhicule",veh_t:"Van VIP Mercedes-Benz",veh_p:"Un salon sur roues : un intérieur VIP fait main, pour que vos vacances commencent dès l'aéroport.",
+v1:"Ciel étoilé",v1d:"Plafond étoilé et éclairage d'ambiance",v2:"Sièges en cuir",v2d:"Sièges individuels confortables en cuir clair",v3:"Écran",v3d:"Grand écran de divertissement",v4:"Commande tactile",v4d:"Panneau de commande sur la console centrale",v5:"Boissons",v5d:"Rafraîchissements à bord",v6:"Intimité",v6d:"Vitres teintées et rideaux",
+gal_eb:"Galerie",gal_t:"Un aperçu de notre véhicule",vid_play:"Voir la vidéo",book_cta:"Calculez votre prix",
+minf:"Tarif minimum : {m} par trajet.",east:"De l'aéroport vers Belek, Side et Alanya : {re} € par km, minimum {me}.",
+wa_hi:"Bonjour ! Je souhaite demander un transfert :",wa_trip:"Trajet",wa_price:"Estimation",wa_gen:"Bonjour ! J'ai une question au sujet d'un transfert."},
+it:{nav_calc:"Calcola prezzo",nav_regions:"Prezzi",nav_faq:"Domande",nav_contact:"Contatti",nav_vehicle:"Veicolo",
+hero_title:"Il tuo <em>transfer VIP</em> privato ad Antalya",hero_sub:"Dall'aeroporto direttamente al tuo hotel – privato, comodo e con prezzi trasparenti. Serviamo tutti gli hotel da Kemer ad Alanya.",
+st1:"Servizio 24 ore su 24",st2:"Tedesco e russo",st3:"prezzo trasparente",st_h:"hotel e luoghi nel calcolatore",
+calc_from:"Da",calc_to:"A",calc_ph:"Hotel o luogo…",trip_one:"Solo andata",trip_rt:"Andata e ritorno",res_price:"Prezzo stimato",res_km:"Distanza",
+note:"Stima non vincolante: {r} € al km, per veicolo (non a persona). Il prezzo finale viene confermato alla prenotazione.",
+b_date:"Data",b_time:"Ora",b_flight:"N. volo",b_pax:"Persone",b_name:"Nome",book:"Richiedi su WhatsApp",
+g_air:"Aeroporti",g_reg:"Località",g_sight:"Escursioni",g_hotel:"Hotel",g_rest:"Ristoranti e beach club",g_poi:"Attrazioni e tempo libero",none:"Nessun risultato – scegli la zona del tuo hotel.",
+how_eb:"Come funziona",how_t:"Il tuo transfer in tre passi",h1t:"Calcola",h1d:"Inserisci hotel e destinazione – il prezzo appare subito.",h2t:"Invia su WhatsApp",h2d:"Con un clic la tua richiesta ci arriva con tutti i dettagli.",h3t:"L'autista ti aspetta",h3d:"L'autista ti accoglie all'uscita con un cartello con il tuo nome.",
+rg_eb:"Destinazioni e prezzi",rg_t:"Destinazioni popolari dall'aeroporto di Antalya",rg_p:"Stime solo andata. Clicca su una riga per caricarla nel calcolatore.",th1:"Destinazione",th2:"Distanza",th3:"Stima",tnote:"Tutti i prezzi per veicolo, tariffa {r} €/km.",
+fq_t:"Domande frequenti",q1:"Come viene calcolato il prezzo?",a1:"In base alla distanza: {r} € al chilometro, per veicolo. L'importo è una stima; il prezzo finale viene confermato alla prenotazione.",
+a1f:"Il prezzo dipende dalla distanza ed è per veicolo (non a persona). L'importo indicato è una stima; il prezzo finale viene confermato alla prenotazione.",
+q2:"E se il mio volo è in ritardo?",a2:"Monitoriamo il tuo volo e adeguiamo l'orario di prelievo. Indica il numero di volo alla prenotazione.",q3:"Come si paga?",a3:"Il pagamento si effettua all'autista. Ti comunicheremo le modalità di pagamento alla conferma.",
+q4:"Avete seggiolini per bambini?",a4:"Sì, seggiolini per neonati e bambini su richiesta. Indicalo alla prenotazione.",q5:"Come trovo il mio autista?",a5:"L'autista ti aspetta all'uscita del terminal con un cartello con il tuo nome. Riceverai il suo contatto in anticipo su WhatsApp.",
+ct_eb:"Contatti",ct_t:"Domande? Siamo qui per te.",ct_p:"Scrivici su WhatsApp – in tedesco, russo o inglese.",ft:"Transfer VIP privato · Antalya · Kemer · Belek · Side · Alanya",
+b1:"Accoglienza con cartello",b2:"Monitoraggio del volo",b3:"Prezzo fisso per veicolo",b4:"Tedesco e russo",
+veh_eb:"Il nostro veicolo",veh_t:"Van VIP Mercedes-Benz",veh_p:"Una lounge su ruote: interni VIP realizzati a mano, perché la vacanza inizi già in aeroporto.",
+v1:"Cielo stellato",v1d:"Tetto stellato e luci d'atmosfera",v2:"Sedili in pelle",v2d:"Comodi sedili singoli in pelle chiara",v3:"Schermo",v3d:"Grande schermo per l'intrattenimento",v4:"Comandi touch",v4d:"Pannello di controllo sulla console centrale",v5:"Bevande",v5d:"Bevande rinfrescanti a bordo",v6:"Privacy",v6d:"Vetri oscurati e tende",
+gal_eb:"Galleria",gal_t:"Uno sguardo al nostro veicolo",vid_play:"Guarda il video",book_cta:"Calcola il tuo prezzo",
+minf:"Tariffa minima: {m} a corsa.",east:"Dall'aeroporto verso Belek, Side e Alanya: {re} € al km, minimo {me}.",
+wa_hi:"Ciao! Vorrei richiedere un transfer:",wa_trip:"Tragitto",wa_price:"Stima",wa_gen:"Ciao! Ho una domanda su un transfer."},
+pt:{nav_calc:"Calcular preço",nav_regions:"Preços",nav_faq:"Perguntas",nav_contact:"Contacto",nav_vehicle:"Veículo",
+hero_title:"O seu <em>transfer VIP</em> privado em Antalya",hero_sub:"Do aeroporto diretamente para o seu hotel – privado, confortável e com preços transparentes. Servimos todos os hotéis de Kemer a Alanya.",
+st1:"Serviço 24 horas",st2:"Alemão e russo",st3:"preço transparente",st_h:"hotéis e locais na calculadora",
+calc_from:"De",calc_to:"Para",calc_ph:"Hotel ou local…",trip_one:"Só ida",trip_rt:"Ida e volta",res_price:"Preço estimado",res_km:"Distância",
+note:"Estimativa sem compromisso: {r} € por km, por veículo (não por pessoa). O preço final é confirmado na reserva.",
+b_date:"Data",b_time:"Hora",b_flight:"N.º do voo",b_pax:"Pessoas",b_name:"Nome",book:"Pedir pelo WhatsApp",
+g_air:"Aeroportos",g_reg:"Zonas",g_sight:"Excursões",g_hotel:"Hotéis",g_rest:"Restaurantes e beach clubs",g_poi:"Atrações e lazer",none:"Sem resultados – escolha a zona do seu hotel.",
+how_eb:"Como funciona",how_t:"O seu transfer em três passos",h1t:"Calcule",h1d:"Indique o hotel e o destino – o preço aparece de imediato.",h2t:"Envie pelo WhatsApp",h2d:"Com um clique, o seu pedido chega-nos com todos os detalhes.",h3t:"O motorista espera por si",h3d:"O seu motorista recebe-o à saída com uma placa com o seu nome.",
+rg_eb:"Destinos e preços",rg_t:"Destinos populares a partir do aeroporto de Antalya",rg_p:"Estimativas só de ida. Clique numa linha para a carregar na calculadora.",th1:"Destino",th2:"Distância",th3:"Estimativa",tnote:"Todos os preços por veículo, tarifa {r} €/km.",
+fq_t:"Perguntas frequentes",q1:"Como é calculado o preço?",a1:"Pela distância: {r} € por quilómetro, por veículo. O valor é uma estimativa; o preço final é confirmado na reserva.",
+a1f:"O preço depende da distância e é por veículo (não por pessoa). O valor apresentado é uma estimativa; o preço final é confirmado na reserva.",
+q2:"E se o meu voo atrasar?",a2:"Acompanhamos o seu voo e ajustamos a hora de recolha. Indique o número do voo na reserva.",q3:"Como pago?",a3:"O pagamento é feito ao motorista. Indicaremos as formas de pagamento na confirmação.",
+q4:"Têm cadeiras de criança?",a4:"Sim, cadeiras para bebé e criança mediante pedido. Indique-o na reserva.",q5:"Como encontro o meu motorista?",a5:"O motorista espera por si à saída do terminal com uma placa com o seu nome. Receberá o contacto dele antecipadamente pelo WhatsApp.",
+ct_eb:"Contacto",ct_t:"Dúvidas? Estamos aqui para si.",ct_p:"Escreva-nos pelo WhatsApp – em alemão, russo ou inglês.",ft:"Transfer VIP privado · Antalya · Kemer · Belek · Side · Alanya",
+b1:"Receção com placa",b2:"Acompanhamento do voo",b3:"Preço fixo por veículo",b4:"Alemão e russo",
+veh_eb:"O nosso veículo",veh_t:"Carrinha VIP Mercedes-Benz",veh_p:"Um lounge sobre rodas: interior VIP feito à mão, para que as férias comecem logo no aeroporto.",
+v1:"Teto estrelado",v1d:"Teto de estrelas e iluminação ambiente",v2:"Bancos em pele",v2d:"Bancos individuais confortáveis em pele clara",v3:"Ecrã",v3d:"Ecrã grande para entretenimento",v4:"Controlo tátil",v4d:"Painel de controlo na consola central",v5:"Bebidas",v5d:"Bebidas frescas a bordo",v6:"Privacidade",v6d:"Vidros escurecidos e cortinas",
+gal_eb:"Galeria",gal_t:"Um olhar sobre o nosso veículo",vid_play:"Ver vídeo",book_cta:"Calcule o seu preço",
+minf:"Tarifa mínima: {m} por viagem.",east:"Do aeroporto em direção a Belek, Side e Alanya: {re} € por km, mínimo {me}.",
+wa_hi:"Olá! Gostaria de pedir um transfer:",wa_trip:"Viagem",wa_price:"Estimativa",wa_gen:"Olá! Tenho uma pergunta sobre um transfer."}
+});
+Object.assign(POI_KIND,{
+ es:{museum:"Museo",theme:"Ocio y atracciones",history:"Sitio antiguo",beach:"Playa",nature:"Naturaleza",dayuse:"Instalación de día",marina:"Puerto deportivo",mall:"Centro comercial",hospital:"Hospital",bus:"Estación de autobuses",golf:"Campo de golf",stadium:"Estadio",cable:"Teleférico"},
+ fr:{museum:"Musée",theme:"Loisirs & attraction",history:"Site antique",beach:"Plage",nature:"Nature",dayuse:"Complexe à la journée",marina:"Marina / port",mall:"Centre commercial",hospital:"Hôpital",bus:"Gare routière",golf:"Golf",stadium:"Stade",cable:"Téléphérique"},
+ it:{museum:"Museo",theme:"Svago e attrazioni",history:"Sito antico",beach:"Spiaggia",nature:"Natura",dayuse:"Struttura diurna",marina:"Marina / porto",mall:"Centro commerciale",hospital:"Ospedale",bus:"Stazione autobus",golf:"Campo da golf",stadium:"Stadio",cable:"Funivia"},
+ pt:{museum:"Museu",theme:"Lazer e atrações",history:"Sítio antigo",beach:"Praia",nature:"Natureza",dayuse:"Espaço de dia",marina:"Marina / porto",mall:"Centro comercial",hospital:"Hospital",bus:"Estação rodoviária",golf:"Campo de golfe",stadium:"Estádio",cable:"Teleférico"}
+});
+(()=>{const ov={
+ AYT:{es:"Aeropuerto de Antalya (AYT)",fr:"Aéroport d'Antalya (AYT)",it:"Aeroporto di Antalya (AYT)",pt:"Aeroporto de Antalya (AYT)"},
+ GZP:{es:"Aeropuerto de Gazipaşa-Alanya (GZP)",fr:"Aéroport de Gazipaşa-Alanya (GZP)",it:"Aeroporto di Gazipaşa-Alanya (GZP)",pt:"Aeroporto de Gazipaşa-Alanya (GZP)"},
+ kaleici:{es:"Casco antiguo de Antalya (Kaleiçi)",fr:"Vieille ville d'Antalya (Kaleiçi)",it:"Città vecchia di Antalya (Kaleiçi)",pt:"Cidade velha de Antalya (Kaleiçi)"}};
+ PLACES.forEach(p=>["es","fr","it","pt"].forEach(l=>{p.n[l]=(ov[p.id]&&ov[p.id][l])||p.n[l]||p.n.en||p.n.tr}));})();
+const LOCALE={de:"de-DE",ru:"ru-RU",en:"en-GB",tr:"tr-TR",no:"nb-NO",sv:"sv-SE",fi:"fi-FI",da:"da-DK",zh:"zh-CN",ja:"ja-JP",ko:"ko-KR",ar:"ar-u-nu-latn",es:"es-ES",fr:"fr-FR",it:"it-IT",pt:"pt-PT"};
 
 /* ================== MANTIK ================== */
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -739,6 +946,14 @@ $("#book").onclick=()=>{
 
 /* ---- Otel listesi bölümü ---- */
 const HL_T={
+ es:{eb:"Hoteles",t:"Hoteles que cubrimos",p:"{n} hoteles y resorts en Antalya. Busca tu hotel y consulta el precio desde el aeropuerto; haz clic para cargarlo en el calculador.",q:"Buscar hotel…",r:"Todas las zonas",s:"Todas las categorías",n:"{n} hoteles",more:"Ver más",go:"Ver precio →",none:"Sin resultados",from:"desde AYT"},
+ fr:{eb:"Hôtels",t:"Les hôtels que nous desservons",p:"{n} hôtels et resorts à Antalya. Trouvez votre hôtel et voyez le prix depuis l'aéroport – un clic le charge dans le calculateur.",q:"Rechercher un hôtel…",r:"Toutes les zones",s:"Toutes catégories",n:"{n} hôtels",more:"Afficher plus",go:"Voir le prix →",none:"Aucun résultat",from:"depuis AYT"},
+ it:{eb:"Hotel",t:"Gli hotel che serviamo",p:"{n} hotel e resort ad Antalya. Trova il tuo hotel e guarda il prezzo dall'aeroporto – con un clic lo carichi nel calcolatore.",q:"Cerca hotel…",r:"Tutte le zone",s:"Tutte le categorie",n:"{n} hotel",more:"Mostra altri",go:"Vedi prezzo →",none:"Nessun risultato",from:"da AYT"},
+ pt:{eb:"Hotéis",t:"Hotéis que servimos",p:"{n} hotéis e resorts em Antalya. Encontre o seu hotel e veja o preço a partir do aeroporto – clique para o carregar na calculadora.",q:"Pesquisar hotel…",r:"Todas as zonas",s:"Todas as categorias",n:"{n} hotéis",more:"Ver mais",go:"Ver preço →",none:"Sem resultados",from:"desde AYT"},
+ zh:{eb:"酒店",t:"我们服务的酒店",p:"安塔利亚{n}家酒店和度假村。找到您的酒店，查看从机场出发的价格——点击即可载入计算器。",q:"搜索酒店名称…",r:"所有地区",s:"所有星级",n:"{n} 家酒店",more:"显示更多",go:"查看价格 →",none:"无结果",from:"自AYT"},
+ ja:{eb:"ホテル",t:"対応ホテル一覧",p:"アンタルヤの{n}軒のホテル・リゾート。ホテルを探して空港からの料金をご確認ください。クリックすると計算機に反映されます。",q:"ホテル名で検索…",r:"すべてのエリア",s:"すべてのランク",n:"{n} 軒",more:"もっと見る",go:"料金を見る →",none:"該当なし",from:"AYTから"},
+ ko:{eb:"호텔",t:"서비스 가능한 호텔",p:"안탈리아의 호텔 및 리조트 {n}곳. 호텔을 찾아 공항 출발 요금을 확인하세요 – 클릭하면 계산기에 반영됩니다.",q:"호텔 이름 검색…",r:"전체 지역",s:"전체 등급",n:"호텔 {n}곳",more:"더 보기",go:"요금 보기 →",none:"결과 없음",from:"AYT 출발"},
+ ar:{eb:"الفنادق",t:"الفنادق التي نخدمها",p:"{n} فندقًا ومنتجعًا في أنطاليا. ابحث عن فندقك واطّلع على السعر من المطار – انقر لنقله إلى الحاسبة.",q:"ابحث باسم الفندق…",r:"جميع المناطق",s:"جميع الفئات",n:"{n} فندق",more:"عرض المزيد",go:"عرض السعر ←",none:"لا توجد نتائج",from:"من AYT"},
  no:{eb:"Hoteller",t:"Hoteller vi kjører til",p:"{n} hoteller og feriesteder i Antalya. Finn hotellet ditt og se prisen fra flyplassen – klikk for å hente det inn i kalkulatoren.",q:"Søk etter hotellnavn…",r:"Alle områder",s:"Alle kategorier",n:"{n} hoteller",more:"Vis flere",go:"Se pris →",none:"Ingen treff",from:"fra AYT"},
  sv:{eb:"Hotell",t:"Hotell vi kör till",p:"{n} hotell och resorter i Antalya. Hitta ditt hotell och se priset från flygplatsen – klicka för att hämta det till kalkylatorn.",q:"Sök hotellnamn…",r:"Alla områden",s:"Alla kategorier",n:"{n} hotell",more:"Visa fler",go:"Se pris →",none:"Ingen träff",from:"från AYT"},
  fi:{eb:"Hotellit",t:"Hotellit, joihin ajamme",p:"{n} hotellia ja lomakohdetta Antalyassa. Etsi hotellisi ja katso hinta lentokentältä – napsauta siirtääksesi sen laskuriin.",q:"Hae hotellin nimellä…",r:"Kaikki alueet",s:"Kaikki luokat",n:"{n} hotellia",more:"Näytä lisää",go:"Katso hinta →",none:"Ei osumia",from:"AYT:stä"},
@@ -789,13 +1004,13 @@ function hlDraw(){
 })();
 
 function applyLang(l){
-  lang=l;store.set("lang",l);document.documentElement.lang=l;
+  lang=l;store.set("lang",l);document.documentElement.lang=l;document.documentElement.dir=(l==="ar"?"rtl":"ltr");
   document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));document.querySelectorAll(".js-hl-nav").forEach(e=>e.textContent=(HL_T[l]||HL_T.en).eb);
   document.querySelectorAll("[data-ih]").forEach(e=>e.innerHTML=t(e.dataset.ih));
   document.querySelectorAll("[data-ph]").forEach(e=>e.placeholder=t(e.dataset.ph));
   document.querySelectorAll("#langs button").forEach(b=>b.classList.toggle("on",b.dataset.l===l));
   cur=STD;
-  if(CONFIG.PRICING==="formul"){const nt=noteText();$('[data-i="a1"]').textContent=nt;$("#rate-stat").textContent="≥ "+fmt(CONFIG.FORMULA.EN_AZ,"EUR");$("#tnote").textContent=nt;}
+  if(CONFIG.PRICING==="formul"){$('[data-i="a1"]').textContent=t("a1f");$("#rate-stat").textContent="≥ "+fmt(CONFIG.FORMULA.EN_AZ,"EUR");$("#tnote").textContent="";}
   else{$('[data-i="a1"]').textContent=t("a1")+" "+t("minf")+" "+t("east");$("#rate-stat").textContent=rateRange()+" €/km";$("#tnote").textContent=t("tnote").replace(num(STD.k),rateRange());}
   $("#b-pax").innerHTML=Array.from({length:14},(_,i)=>`<option>${i+1}</option>`).join("");
   $("#b-pax").value="2";
@@ -811,7 +1026,7 @@ applyLang(lang);
 <script>
 /* Üst menü: dil açılır menüsü ve hamburger menü */
 (function(){
-  const FL={de:"🇩🇪",ru:"🇷🇺",en:"🇬🇧",tr:"🇹🇷",no:"🇳🇴",sv:"🇸🇪",fi:"🇫🇮",da:"🇩🇰"}, dd=document.getElementById("langDD"), dr=document.getElementById("drawer");
+  const FL={de:"🇩🇪",ru:"🇷🇺",en:"🇬🇧",tr:"🇹🇷",no:"🇳🇴",sv:"🇸🇪",fi:"🇫🇮",da:"🇩🇰",es:"🇪🇸",fr:"🇫🇷",it:"🇮🇹",pt:"🇵🇹",zh:"🇨🇳",ja:"🇯🇵",ko:"🇰🇷",ar:"🇸🇦"}, dd=document.getElementById("langDD"), dr=document.getElementById("drawer");
   const label=()=>{document.getElementById("langFlag").textContent=FL[lang];document.getElementById("langCode").textContent=lang.toUpperCase()+" / €";};
   document.getElementById("langBtn").onclick=e=>{e.stopPropagation();dr.classList.remove("open");dd.classList.toggle("open")};
   document.getElementById("burger").onclick=e=>{e.stopPropagation();dd.classList.remove("open");dr.classList.toggle("open")};
