@@ -79,8 +79,7 @@ h1{font-size:clamp(30px,5vw,44px);font-weight:800;margin:12px 0 6px;letter-spaci
 .extras{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:12px 12px 10px;margin-bottom:10px}
 .ex-h{display:flex;align-items:center;font-size:10.5px;letter-spacing:1.6px;font-weight:800;color:var(--mut);text-transform:uppercase;margin:0 2px 9px}
 .ex-h .opt{margin-left:auto;font-weight:600;letter-spacing:.5px;text-transform:none;opacity:.75}
-.ex-list{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-@media (max-width:560px){.ex-list{grid-template-columns:repeat(2,1fr)}}
+.ex-list{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .ex{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 6px 9px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.04);cursor:pointer;text-align:center;transition:.15s;user-select:none}
 .ex:hover{border-color:rgba(227,192,143,.5)}
 .ex input{position:absolute;opacity:0;pointer-events:none}
@@ -328,7 +327,7 @@ tr:last-child td{border-bottom:0}
       </div>
       <div class="extras">
         <div class="ex-h"><span data-i="ex_t"></span><span class="opt" data-i="b_opt"></span></div>
-        <div class="ex-list"><label class="ex"><input type="checkbox" value="champ"><span class="ei">🍾</span><span class="en" data-i="ex_champ"></span><b class="ep" data-ex="champ"></b><span class="ck" aria-hidden="true"></span></label><label class="ex"><input type="checkbox" value="wine"><span class="ei">🍷</span><span class="en" data-i="ex_wine"></span><b class="ep" data-ex="wine"></b><span class="ck" aria-hidden="true"></span></label><label class="ex"><input type="checkbox" value="flower"><span class="ei">💐</span><span class="en" data-i="ex_flower"></span><b class="ep" data-ex="flower"></b><span class="ck" aria-hidden="true"></span></label><label class="ex"><input type="checkbox" value="ps5"><span class="ei">🎮</span><span class="en">PS5</span><b class="ep" data-ex="ps5"></b><span class="ck" aria-hidden="true"></span></label></div>
+        <div class="ex-list"><label class="ex"><input type="checkbox" value="champ"><span class="ei">🍾</span><span class="en" data-i="ex_champ"></span><b class="ep" data-ex="champ"></b><span class="ck" aria-hidden="true"></span></label><label class="ex"><input type="checkbox" value="wine"><span class="ei">🍷</span><span class="en" data-i="ex_wine"></span><b class="ep" data-ex="wine"></b><span class="ck" aria-hidden="true"></span></label><label class="ex"><input type="checkbox" value="flower"><span class="ei">💐</span><span class="en" data-i="ex_flower"></span><b class="ep" data-ex="flower"></b><span class="ck" aria-hidden="true"></span></label><label class="ex"><input type="checkbox" value="ps5"><span class="ei">🎮</span><span class="en">PS5</span><b class="ep" data-ex="ps5"></b><span class="ck" aria-hidden="true"></span></label><label class="ex"><input type="checkbox" value="snack"><span class="ei">🧺</span><span class="en" data-i="ex_snack"></span><b class="ep" data-ex="snack"></b><span class="ck" aria-hidden="true"></span></label></div>
         <div class="ex-free"><span class="fl" data-i="ex_free"></span><span class="fc">📶 <span data-i="ex_wifi"></span></span><span class="fc">🎬 Netflix</span></div>
       </div>
       <div class="result">
@@ -518,6 +517,7 @@ const CONFIG = {
   KALABALIK: { KISI_UST: 6, KAT: 1.5 },   // 6 kişiden fazla: fiyat x1.5
   // Ek hizmetler (talep başına, € – fiyata eklenir). Fiyatı buradan değiştirebilirsiniz.
   EKSTRA: { champ: 40, wine: 40, flower: 40, ps5: 20 },
+  EKSTRA_KISI: { snack: 5 },   // kişi başı ek hizmetler (€ × kişi sayısı)
   TRY_PER_EUR: 0,            // >0 yazarsanız fiyatın altında yaklaşık TL karşılığı da gösterilir (ör. 50)
   // Antalya (Kaleiçi, pos 0) ↔ Fethiye (pos -296) iç yolu (Korkuteli, D350): ~200 km. Sahil yolundan kısaysa bu kullanılır.
   KISAYOL: { A: 0, B: -296, KM: 200 },
@@ -1013,6 +1013,8 @@ const FF={"tr": {"ff_leather": "Deri koltuklar", "ff_quiet": "Sessiz ve konforlu
 Object.entries(FF).forEach(([l,o])=>{if(T[l])Object.assign(T[l],o)});
 const EXT={"tr": {"ex_t": "Ek hizmetler", "ex_champ": "Şampanya", "ex_wine": "Şarap", "ex_flower": "Çiçek buketi", "ex_free": "Araçlarımızda ücretsiz:", "ex_wifi": "Wi-Fi internet", "ex_inc": "ek hizmetler dahil"}, "de": {"ex_t": "Zusatzleistungen", "ex_champ": "Champagner", "ex_wine": "Wein", "ex_flower": "Blumenstrauß", "ex_free": "Kostenlos im Fahrzeug:", "ex_wifi": "WLAN-Internet", "ex_inc": "inkl. Zusatzleistungen"}, "ru": {"ex_t": "Дополнительные услуги", "ex_champ": "Шампанское", "ex_wine": "Вино", "ex_flower": "Букет цветов", "ex_free": "Бесплатно в автомобиле:", "ex_wifi": "Wi-Fi интернет", "ex_inc": "включая доп. услуги"}, "en": {"ex_t": "Extras", "ex_champ": "Champagne", "ex_wine": "Wine", "ex_flower": "Flower bouquet", "ex_free": "Free in our vehicles:", "ex_wifi": "Wi-Fi internet", "ex_inc": "incl. extras"}, "no": {"ex_t": "Tilleggstjenester", "ex_champ": "Champagne", "ex_wine": "Vin", "ex_flower": "Blomsterbukett", "ex_free": "Gratis i bilen:", "ex_wifi": "Wi-Fi-internett", "ex_inc": "inkl. tillegg"}, "sv": {"ex_t": "Tilläggstjänster", "ex_champ": "Champagne", "ex_wine": "Vin", "ex_flower": "Blombukett", "ex_free": "Gratis i bilen:", "ex_wifi": "Wi-Fi-internet", "ex_inc": "inkl. tillägg"}, "fi": {"ex_t": "Lisäpalvelut", "ex_champ": "Samppanja", "ex_wine": "Viini", "ex_flower": "Kukkakimppu", "ex_free": "Maksutta autossa:", "ex_wifi": "Wi-Fi-internet", "ex_inc": "sis. lisäpalvelut"}, "da": {"ex_t": "Tilkøb", "ex_champ": "Champagne", "ex_wine": "Vin", "ex_flower": "Blomsterbuket", "ex_free": "Gratis i bilen:", "ex_wifi": "Wi-Fi-internet", "ex_inc": "inkl. tilkøb"}, "zh": {"ex_t": "增值服务", "ex_champ": "香槟", "ex_wine": "葡萄酒", "ex_flower": "花束", "ex_free": "车内免费：", "ex_wifi": "Wi-Fi 网络", "ex_inc": "含增值服务"}, "ja": {"ex_t": "オプション", "ex_champ": "シャンパン", "ex_wine": "ワイン", "ex_flower": "花束", "ex_free": "車内無料：", "ex_wifi": "Wi-Fiインターネット", "ex_inc": "オプション込み"}, "ko": {"ex_t": "추가 서비스", "ex_champ": "샴페인", "ex_wine": "와인", "ex_flower": "꽃다발", "ex_free": "차량 내 무료:", "ex_wifi": "Wi-Fi 인터넷", "ex_inc": "추가 서비스 포함"}, "ar": {"ex_t": "خدمات إضافية", "ex_champ": "شمبانيا", "ex_wine": "نبيذ", "ex_flower": "باقة زهور", "ex_free": "مجانًا في سياراتنا:", "ex_wifi": "إنترنت Wi-Fi", "ex_inc": "شاملة الخدمات الإضافية"}, "es": {"ex_t": "Servicios extra", "ex_champ": "Champán", "ex_wine": "Vino", "ex_flower": "Ramo de flores", "ex_free": "Gratis en el vehículo:", "ex_wifi": "Internet Wi-Fi", "ex_inc": "extras incluidos"}, "fr": {"ex_t": "Services en option", "ex_champ": "Champagne", "ex_wine": "Vin", "ex_flower": "Bouquet de fleurs", "ex_free": "Gratuit à bord :", "ex_wifi": "Internet Wi-Fi", "ex_inc": "options incluses"}, "it": {"ex_t": "Servizi extra", "ex_champ": "Champagne", "ex_wine": "Vino", "ex_flower": "Mazzo di fiori", "ex_free": "Gratis a bordo:", "ex_wifi": "Internet Wi-Fi", "ex_inc": "extra inclusi"}, "pt": {"ex_t": "Serviços extra", "ex_champ": "Champanhe", "ex_wine": "Vinho", "ex_flower": "Ramo de flores", "ex_free": "Grátis no veículo:", "ex_wifi": "Internet Wi-Fi", "ex_inc": "extras incluídos"}};
 Object.entries(EXT).forEach(([l,o])=>{if(T[l])Object.assign(T[l],o)});
+const SNK={"tr": {"ex_snack": "Snack sepeti", "ex_pp": "kişi"}, "de": {"ex_snack": "Snackkorb", "ex_pp": "Pers."}, "ru": {"ex_snack": "Корзина снеков", "ex_pp": "чел."}, "en": {"ex_snack": "Snack basket", "ex_pp": "person"}, "no": {"ex_snack": "Snackkurv", "ex_pp": "pers."}, "sv": {"ex_snack": "Snackkorg", "ex_pp": "pers."}, "fi": {"ex_snack": "Välipalakori", "ex_pp": "hlö"}, "da": {"ex_snack": "Snackkurv", "ex_pp": "pers."}, "zh": {"ex_snack": "零食篮", "ex_pp": "人"}, "ja": {"ex_snack": "スナックバスケット", "ex_pp": "人"}, "ko": {"ex_snack": "스낵 바구니", "ex_pp": "인"}, "ar": {"ex_snack": "سلة وجبات خفيفة", "ex_pp": "شخص"}, "es": {"ex_snack": "Cesta de snacks", "ex_pp": "pers."}, "fr": {"ex_snack": "Panier de snacks", "ex_pp": "pers."}, "it": {"ex_snack": "Cestino di snack", "ex_pp": "pers."}, "pt": {"ex_snack": "Cesto de snacks", "ex_pp": "pess."}};
+Object.entries(SNK).forEach(([l,o])=>{if(T[l])Object.assign(T[l],o)});
 const LOCALE={de:"de-DE",ru:"ru-RU",en:"en-GB",tr:"tr-TR",no:"nb-NO",sv:"sv-SE",fi:"fi-FI",da:"da-DK",zh:"zh-CN",ja:"ja-JP",ko:"ko-KR",ar:"ar-u-nu-latn",es:"es-ES",fr:"fr-FR",it:"it-IT",pt:"pt-PT"};
 
 /* ================== MANTIK ================== */
@@ -1055,8 +1057,11 @@ function km(a,b){
 }
 const fmt=(n,cur)=>new Intl.NumberFormat(LOCALE[lang],{style:"currency",currency:cur,maximumFractionDigits:0}).format(n);
 
-const extrasSel=()=>[...document.querySelectorAll('.ex input:checked')].map(i=>i.value).filter(k=>CONFIG.EKSTRA&&CONFIG.EKSTRA[k]);
-function exPrices(){document.querySelectorAll('.ex .ep').forEach(b=>b.textContent="+"+fmt(CONFIG.EKSTRA[b.dataset.ex],"EUR"));}
+const exPax=()=>+(document.getElementById("b-pax")||{}).value||1;
+const exPP=k=>(CONFIG.EKSTRA_KISI||{})[k];
+const exCost=k=>exPP(k)?exPP(k)*exPax():CONFIG.EKSTRA[k];
+const extrasSel=()=>[...document.querySelectorAll('.ex input:checked')].map(i=>i.value).filter(k=>(CONFIG.EKSTRA||{})[k]||exPP(k));
+function exPrices(){document.querySelectorAll('.ex .ep').forEach(b=>{const k=b.dataset.ex;b.textContent=exPP(k)?"+"+fmt(exPP(k),"EUR")+" / "+t("ex_pp"):"+"+fmt(CONFIG.EKSTRA[k],"EUR");});}
 function calc(){
   exPrices();
   const d=km(from,to);
@@ -1065,7 +1070,7 @@ function calc(){
   const total=d*trip, pax=+(document.getElementById("b-pax")||{}).value||0, K=CONFIG.KALABALIK, R=CONFIG.FORMULA.YUVARLA;
   let price=priceFor(d,trip,cur);
   if(K&&pax>K.KISI_UST) price=Math.round(price*K.KAT/R)*R;
-  const ex=extrasSel(), exSum=ex.reduce((a,k)=>a+CONFIG.EKSTRA[k],0);
+  const ex=extrasSel(), exSum=ex.reduce((a,k)=>a+exCost(k),0);
   price+=exSum;
   $("#exsum").textContent=exSum?"+"+fmt(exSum,"EUR")+" · "+t("ex_inc"):"";
   $("#km").textContent=total+" km";
@@ -1169,7 +1174,7 @@ $("#book").onclick=()=>{
     `${t("wa_trip")}: ${trip===2?t("trip_rt"):t("trip_one")} · ${$("#km").textContent}`,
     `${t("wa_price")}: ${$("#price").textContent}`];
   const exs=extrasSel();
-  if(exs.length)lines.push(`${t("ex_t")}: ${exs.map(k=>`${k==="ps5"?"PS5":t("ex_"+k)} (+${fmt(CONFIG.EKSTRA[k],"EUR")})`).join(", ")}`);
+  if(exs.length)lines.push(`${t("ex_t")}: ${exs.map(k=>`${k==="ps5"?"PS5":t("ex_"+k)} (${exPP(k)?exPax()+" × "+fmt(exPP(k),"EUR")+" = ":""}+${fmt(exCost(k),"EUR")})`).join(", ")}`);
   const dt=v("b-date")?new Intl.DateTimeFormat(LOCALE[lang],{day:"2-digit",month:"2-digit",year:"numeric",weekday:"short"}).format(new Date(v("b-date")+"T12:00")):"";
   if(dt)lines.push(`${t("b_date")}: ${dt}`);
   if(v("b-time"))lines.push(`${t("b_time")}: ${v("b-time")}`);
