@@ -257,6 +257,9 @@ tr:last-child td{border-bottom:0}
 .lang-menu button{padding:8px 10px;font-size:13.5px;white-space:nowrap}
 .open>.lang-menu,.lang-dd.open .lang-menu{display:grid!important;grid-template-columns:1fr 1fr;gap:2px;min-width:300px}
 [dir=rtl] .lang-menu{right:auto;left:0}
+.cur-dd{position:relative}.cur-dd.open .cur-menu{grid-template-columns:1fr!important;min-width:190px}
+#curSym{font-weight:800;color:var(--bronze2)}
+@media (max-width:560px){#curBtn .cc{display:none}.hdr-r{gap:6px}}
 [dir=rtl] .lang-menu button{text-align:right}
 [dir=rtl] .swap{right:auto;left:28px}
 [dir=rtl] .hl-c{text-align:right}
@@ -298,7 +301,7 @@ tr:last-child td{border-bottom:0}
  .ex-free{margin-top:8px}
 }
 @media (max-width:560px){.row3{grid-template-columns:1fr 1fr;row-gap:0}.row3 .field:first-child{grid-column:1/-1}}
-@media (max-width:400px){.logo small{letter-spacing:2px}.pill{gap:5px;padding:0 8px}}
+@media (max-width:400px){.logo small{letter-spacing:2px}.pill{gap:5px;padding:0 9px}.pill svg{display:none}}
 </style>
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <meta property="og:image" content="https://tuncviptransfer.com/assets/arac-otel.jpg"><meta property="og:url" content="https://tuncviptransfer.com/"><meta property="og:title" content="Tunç VIP Transfer – Antalya & Muğla"><link rel="canonical" href="https://tuncviptransfer.com/">
@@ -310,8 +313,12 @@ tr:last-child td{border-bottom:0}
     <a href="#calc" data-i="nav_calc"></a><a href="#filo" data-i="nav_vehicle"></a><a href="#regions" data-i="nav_regions"></a><a href="#hotels" class="js-hl-nav"></a><a href="#faq" data-i="nav_faq"></a><a href="#contact" data-i="nav_contact"></a>
   </nav>
   <div class="hdr-r">
+    <div class="lang-dd cur-dd" id="curDD">
+      <button class="pill" id="curBtn" type="button" aria-haspopup="true" aria-label="€ / ₺ / $"><span id="curSym">€</span><span id="curCode" class="cc">EUR</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="lang-menu cur-menu" id="curs"><button data-c="EUR">€&nbsp; EUR – Euro</button><button data-c="TRY">₺&nbsp; TRY – Türk lirası</button><button data-c="USD">$&nbsp; USD – US Dollar</button></div>
+    </div>
     <div class="lang-dd" id="langDD">
-      <button class="pill" id="langBtn" type="button" aria-haspopup="true"><span id="langFlag">🇩🇪</span><span id="langCode">DE / €</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6"/></svg></button>
+      <button class="pill" id="langBtn" type="button" aria-haspopup="true"><span id="langFlag">🇩🇪</span><span id="langCode">DE</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6"/></svg></button>
       <div class="lang-menu" id="langs"><button data-l="de">🇩🇪 Deutsch</button><button data-l="ru">🇷🇺 Русский</button><button data-l="en">🇬🇧 English</button><button data-l="tr">🇹🇷 Türkçe</button><button data-l="no">🇳🇴 Norsk</button><button data-l="sv">🇸🇪 Svenska</button><button data-l="fi">🇫🇮 Suomi</button><button data-l="da">🇩🇰 Dansk</button><button data-l="es">🇪🇸 Español</button><button data-l="fr">🇫🇷 Français</button><button data-l="it">🇮🇹 Italiano</button><button data-l="pt">🇵🇹 Português</button><button data-l="zh">🇨🇳 中文</button><button data-l="ja">🇯🇵 日本語</button><button data-l="ko">🇰🇷 한국어</button><button data-l="ar">🇸🇦 العربية</button><button data-l="ro">🇲🇩 Română (Moldova)</button><button data-l="uk">🇺🇦 Українська</button><button data-l="lv">🇱🇻 Latviešu</button><button data-l="et">🇪🇪 Eesti</button><button data-l="pl">🇵🇱 Polski</button><button data-l="zgh">ⵣ ⵜⴰⵎⴰⵣⵉⵖⵜ</button></div>
     </div>
     <button class="pill burger" id="burger" type="button" aria-label="Menu"><span></span><span></span><span></span></button>
@@ -1114,7 +1121,7 @@ const PB_SYM={EUR:"€",TRY:"₺",USD:"$"};
 function conv(eur,pb){pb=pb||PB;if(pb==="TRY"){const R=CONFIG.TL_YUVARLA||100;return Math.ceil(eur*KUR.EUR/R-1e-9)*R;}if(pb==="USD")return Math.round(eur*KUR.EUR/KUR.USD);return eur;}
 const money=(eur,pb)=>fmt(conv(eur,pb),pb||PB);
 function setPB(c){PB=c;try{localStorage.setItem("pb",c)}catch(e){}document.querySelectorAll("#cursw button").forEach(b=>b.classList.toggle("on",b.dataset.c===c));
-  const lc=document.getElementById("langCode");if(lc)lc.textContent=lang.toUpperCase()+" / "+PB_SYM[c];
+  const cs=document.getElementById("curSym"),cc=document.getElementById("curCode");if(cs){cs.textContent=PB_SYM[c];cc.textContent=c;}document.querySelectorAll("#curs button").forEach(b=>b.classList.toggle("on",b.dataset.c===c));
   if(typeof calc==="function"){calc();table();}}
 fetch("kur.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(k=>{if(k&&k.EUR>1&&k.USD>1){KUR=k;if(typeof calc==="function"){calc();table();}}}).catch(()=>{});
 const fmt=(n,cur)=>new Intl.NumberFormat(LOCALE[lang],{style:"currency",currency:cur,currencyDisplay:"narrowSymbol",maximumFractionDigits:0}).format(n);
@@ -1347,12 +1354,15 @@ setPB(PB);
 /* Üst menü: dil açılır menüsü ve hamburger menü */
 (function(){
   const FL={de:"🇩🇪",ru:"🇷🇺",en:"🇬🇧",tr:"🇹🇷",no:"🇳🇴",sv:"🇸🇪",fi:"🇫🇮",da:"🇩🇰",es:"🇪🇸",fr:"🇫🇷",it:"🇮🇹",pt:"🇵🇹",zh:"🇨🇳",ja:"🇯🇵",ko:"🇰🇷",ar:"🇸🇦",ro:"🇲🇩",uk:"🇺🇦",lv:"🇱🇻",et:"🇪🇪",pl:"🇵🇱",zgh:"ⵣ"}, dd=document.getElementById("langDD"), dr=document.getElementById("drawer");
-  const label=()=>{document.getElementById("langFlag").textContent=FL[lang];document.getElementById("langCode").textContent=lang.toUpperCase()+" / "+PB_SYM[PB];};
-  document.getElementById("langBtn").onclick=e=>{e.stopPropagation();dr.classList.remove("open");dd.classList.toggle("open")};
-  document.getElementById("burger").onclick=e=>{e.stopPropagation();dd.classList.remove("open");dr.classList.toggle("open")};
+  const label=()=>{document.getElementById("langFlag").textContent=FL[lang];document.getElementById("langCode").textContent=lang.toUpperCase();};
+  const cdd=document.getElementById("curDD");
+  document.getElementById("langBtn").onclick=e=>{e.stopPropagation();dr.classList.remove("open");cdd.classList.remove("open");dd.classList.toggle("open")};
+  document.getElementById("curBtn").onclick=e=>{e.stopPropagation();dr.classList.remove("open");dd.classList.remove("open");cdd.classList.toggle("open")};
+  document.querySelectorAll("#curs button").forEach(b=>b.addEventListener("click",()=>{setPB(b.dataset.c);cdd.classList.remove("open")}));
+  document.getElementById("burger").onclick=e=>{e.stopPropagation();dd.classList.remove("open");cdd.classList.remove("open");dr.classList.toggle("open")};
   document.querySelectorAll("#langs button").forEach(b=>b.addEventListener("click",()=>{label();dd.classList.remove("open")}));
   dr.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>dr.classList.remove("open")));
-  document.addEventListener("click",()=>{dd.classList.remove("open");dr.classList.remove("open")});
+  document.addEventListener("click",()=>{dd.classList.remove("open");cdd.classList.remove("open");dr.classList.remove("open")});
   label();
 })();
 </script>
