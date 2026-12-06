@@ -144,21 +144,31 @@ header.scrolled{background:rgba(5,12,20,.92);backdrop-filter:blur(12px)}
 .sh{font-size:clamp(28px,3.4vw,40px);font-weight:800;margin:10px 0 12px;letter-spacing:-.4px}
 .sp{color:#5d6b7b;font-size:16px;line-height:1.65;margin-bottom:26px;max-width:620px}
 .dark .sp,.contact.dark p{color:var(--mut)}
-.fleet2{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;margin-top:8px}
-.fcard{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(7,19,31,.12);display:flex;flex-direction:column}
-.fcard .fm{aspect-ratio:16/10;overflow:hidden;background:#0e2033}
-.fcard img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;display:block;transition:transform .5s}
-.fcard .fm:hover img{transform:scale(1.04)}
-.fcard img[hidden]{display:none}
-.fcard .ft{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:6px 6px 0}
-.fcard .ft figure{margin:0;aspect-ratio:1;border-radius:10px;overflow:hidden;position:relative;background:#0e2033}
-.fcard .ft .more{position:absolute;inset:0;background:rgba(7,19,31,.62);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;pointer-events:none}
-.fcard .fb{padding:16px 20px 22px}
-.fcard .ty{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:11.5px;letter-spacing:2px;text-transform:uppercase;color:var(--bronze);font-weight:800}
-.fcard .pax{letter-spacing:.3px;text-transform:none;background:#f6ece1;color:#7a5530;border-radius:20px;padding:3px 10px;font-size:12px}
-.fcard h3{font-size:21px;font-weight:800;margin:8px 0 6px;color:#14202e}
-.fcard p{color:#5d6b7b;font-size:15px;line-height:1.55;margin:0}
-@media (max-width:760px){.fleet2{grid-template-columns:1fr}.fcard .ft{gap:4px;padding:4px 4px 0}}
+.fleet3{display:flex;flex-direction:column;gap:30px;margin-top:10px}
+.frow{background:#fff;border-radius:24px;box-shadow:0 18px 40px rgba(7,19,31,.10);padding:24px 26px 26px}
+.frow .fh{display:flex;align-items:center;gap:16px;padding-bottom:16px;margin-bottom:18px;border-bottom:1px solid #e9edf2}
+.frow .no{font:800 30px/1 Manrope;color:var(--bronze);opacity:.55;letter-spacing:-1px}
+.frow .ty{font-size:11.5px;letter-spacing:2px;text-transform:uppercase;color:var(--bronze);font-weight:800}
+.frow h3{font-size:26px;font-weight:800;margin:4px 0 0;color:#14202e;line-height:1.15}
+.frow .fbody{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px;align-items:start}
+.fgal .fm{aspect-ratio:16/10;overflow:hidden;border-radius:16px;background:#0e2033}
+.fgal img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;display:block;transition:transform .5s}
+.fgal .fm:hover img{transform:scale(1.04)}
+.fgal img[hidden]{display:none}
+.fgal .ft{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.fgal .ft figure{margin:0;aspect-ratio:4/3;border-radius:10px;overflow:hidden;position:relative;background:#0e2033}
+.fgal .ft .more{position:absolute;inset:0;background:rgba(7,19,31,.62);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;pointer-events:none}
+.ffeat .paxbig{display:flex;align-items:center;gap:12px;background:#f6ece1;color:#6d4a27;border-radius:14px;padding:12px 16px;font-weight:800;font-size:17px}
+.ffeat .paxbig i{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#fff;color:var(--bronze)}
+.ffeat .paxbig svg{width:19px;height:19px}
+.ffeat ul{list-style:none;margin:16px 0 0;padding:0}
+.ffeat li{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid #eef1f5;font-size:16px;font-weight:600;color:#26323f}
+.ffeat li:last-child{border-bottom:0}
+.ffeat li i{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#14202e;color:#e3c08f}
+.ffeat li svg{width:13px;height:13px}
+.fbtn{display:inline-flex;margin-top:16px;padding:12px 20px;border-radius:12px;background:#14202e;color:#fff;font-weight:800;font-size:14.5px;transition:.2s}
+.fbtn:hover{background:var(--bronze)}
+@media (max-width:860px){.frow{padding:18px 16px 20px;border-radius:20px}.frow .fbody{grid-template-columns:1fr;gap:18px}.frow h3{font-size:22px}.frow .no{font-size:24px}.fgal .ft{gap:5px;margin-top:5px}.fgal .ft .more{font-size:11.5px;text-align:center;line-height:1.2;padding:2px}}
 .fleet{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
 .fleet-pic{border-radius:24px;overflow:hidden;box-shadow:0 30px 60px rgba(7,19,31,.25);aspect-ratio:4/5}
 .fleet-pic img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;transition:transform .5s}
@@ -316,28 +326,64 @@ tr:last-child td{border-bottom:0}
   <div class="ce" data-i="nav_vehicle"></div>
   <h2 class="sh" data-i="fo_t"></h2>
   <p class="sp" data-i="fo_p"></p>
-  <div class="fleet2">
-  <article class="fcard">
-    <div class="fm"><img src="assets/filo/bmw-1.jpg" alt="Tunç VIP – BMW 5 Serisi" loading="lazy" data-lb="5"></div>
-    <div class="ft"><figure><img src="assets/filo/bmw-2.jpg" alt="" loading="lazy" data-lb="6"></figure><figure><img src="assets/filo/bmw-3.jpg" alt="" loading="lazy" data-lb="7"></figure></div>
-    <div class="fb"><div class="ty"><span data-i="fo_sedan"></span><span class="pax" data-in="fo_pax" data-n="3"></span></div><h3>BMW 5 Serisi</h3><p data-i="fo_d1"></p></div>
+  <div class="fleet3">
+  <article class="frow">
+    <div class="fh"><span class="no">01</span><div><div class="ty"><span data-i="fo_sedan"></span></div><h3>BMW 5 Serisi</h3></div></div>
+    <div class="fbody">
+      <div class="fgal">
+        <div class="fm"><img src="assets/filo/bmw-1.jpg" alt="Tunç VIP – BMW 5 Serisi" loading="lazy" data-lb="5"></div>
+        <div class="ft"><figure><img src="assets/filo/bmw-2.jpg" alt="" loading="lazy" data-lb="6"></figure><figure><img src="assets/filo/bmw-3.jpg" alt="" loading="lazy" data-lb="7"></figure></div>
+      </div>
+      <div class="ffeat">
+        <div class="paxbig"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></i><span data-in="fo_pax" data-n="3"></span></div>
+        <ul><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><span data-i="ff_leather"></span></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><span data-i="ff_quiet"></span></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><span data-i="ff_business"></span></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><span data-i="ff_driver"></span></li></ul>
+        <a href="#calc" class="fbtn" data-i="nav_calc"></a>
+      </div>
+    </div>
   </article>
-  <article class="fcard">
-    <div class="fm"><img src="assets/filo/vip-1.jpg" alt="Tunç VIP – Mercedes-Benz V-Class VIP" loading="lazy" data-lb="8"></div>
-    <div class="ft"><figure><img src="assets/filo/vip-2.jpg" alt="" loading="lazy" data-lb="9"></figure><figure><img src="assets/filo/vip-3.jpg" alt="" loading="lazy" data-lb="10"></figure><figure><img src="assets/filo/vip-4.jpg" alt="" loading="lazy" data-lb="11"></figure><figure><img src="assets/filo/vip-5.jpg" alt="" loading="lazy" data-lb="12"><span class="more" data-in="fo_more" data-n="8"></span></figure><img src="assets/filo/vip-6.jpg" alt="" loading="lazy" data-lb="13" hidden><img src="assets/filo/vip-7.jpg" alt="" loading="lazy" data-lb="14" hidden><img src="assets/filo/vip-8.jpg" alt="" loading="lazy" data-lb="15" hidden><img src="assets/filo/vip-9.jpg" alt="" loading="lazy" data-lb="16" hidden><img src="assets/filo/vip-10.jpg" alt="" loading="lazy" data-lb="17" hidden><img src="assets/filo/vip-11.jpg" alt="" loading="lazy" data-lb="18" hidden><img src="assets/filo/vip-12.jpg" alt="" loading="lazy" data-lb="19" hidden><img src="assets/filo/vip-13.jpg" alt="" loading="lazy" data-lb="20" hidden></div>
-    <div class="fb"><div class="ty"><span data-i="fo_van"></span><span class="pax" data-in="fo_pax" data-n="6"></span></div><h3>Mercedes-Benz V-Class VIP</h3><p data-i="fo_d2"></p></div>
+  <article class="frow">
+    <div class="fh"><span class="no">02</span><div><div class="ty"><span data-i="fo_van"></span></div><h3>Mercedes-Benz V-Class VIP</h3></div></div>
+    <div class="fbody">
+      <div class="fgal">
+        <div class="fm"><img src="assets/filo/vip-1.jpg" alt="Tunç VIP – Mercedes-Benz V-Class VIP" loading="lazy" data-lb="8"></div>
+        <div class="ft"><figure><img src="assets/filo/vip-2.jpg" alt="" loading="lazy" data-lb="9"></figure><figure><img src="assets/filo/vip-3.jpg" alt="" loading="lazy" data-lb="10"></figure><figure><img src="assets/filo/vip-4.jpg" alt="" loading="lazy" data-lb="11"></figure><figure><img src="assets/filo/vip-5.jpg" alt="" loading="lazy" data-lb="12"><span class="more" data-in="fo_more" data-n="8"></span></figure><img src="assets/filo/vip-6.jpg" alt="" loading="lazy" data-lb="13" hidden><img src="assets/filo/vip-7.jpg" alt="" loading="lazy" data-lb="14" hidden><img src="assets/filo/vip-8.jpg" alt="" loading="lazy" data-lb="15" hidden><img src="assets/filo/vip-9.jpg" alt="" loading="lazy" data-lb="16" hidden><img src="assets/filo/vip-10.jpg" alt="" loading="lazy" data-lb="17" hidden><img src="assets/filo/vip-11.jpg" alt="" loading="lazy" data-lb="18" hidden><img src="assets/filo/vip-12.jpg" alt="" loading="lazy" data-lb="19" hidden><img src="assets/filo/vip-13.jpg" alt="" loading="lazy" data-lb="20" hidden></div>
+      </div>
+      <div class="ffeat">
+        <div class="paxbig"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></i><span data-in="fo_pax" data-n="6"></span></div>
+        <ul><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><span data-i="ff_maybach"></span></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><span data-i="ff_star"></span></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><span data-i="ff_massage"></span></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><span data-i="ff_tv"></span></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><span data-i="ff_driver"></span></li></ul>
+        <a href="#calc" class="fbtn" data-i="nav_calc"></a>
+      </div>
+    </div>
   </article>
-  <article class="fcard">
-    <div class="fm"><img src="assets/filo/lounge-1.jpg" alt="Tunç VIP – Mercedes-Benz Sprinter VIP Lounge" loading="lazy" data-lb="21"></div>
-    <div class="ft"><figure><img src="assets/filo/lounge-2.jpg" alt="" loading="lazy" data-lb="22"></figure><figure><img src="assets/filo/lounge-3.jpg" alt="" loading="lazy" data-lb="23"></figure><figure><img src="assets/filo/lounge-4.jpg" alt="" loading="lazy" data-lb="24"></figure><figure><img src="assets/filo/lounge-5.jpg" alt="" loading="lazy" data-lb="25"></figure></div>
-    <div class="fb"><div class="ty"><span data-i="fo_bus"></span><span class="pax" data-in="fo_pax" data-n="9"></span></div><h3>Mercedes-Benz Sprinter VIP Lounge</h3><p data-i="fo_d3"></p></div>
+  <article class="frow">
+    <div class="fh"><span class="no">03</span><div><div class="ty"><span data-i="fo_bus"></span></div><h3>Mercedes-Benz Sprinter VIP Lounge</h3></div></div>
+    <div class="fbody">
+      <div class="fgal">
+        <div class="fm"><img src="assets/filo/lounge-1.jpg" alt="Tunç VIP – Mercedes-Benz Sprinter VIP Lounge" loading="lazy" data-lb="21"></div>
+        <div class="ft"><figure><img src="assets/filo/lounge-2.jpg" alt="" loading="lazy" data-lb="22"></figure><figure><img src="assets/filo/lounge-3.jpg" alt="" loading="lazy" data-lb="23"></figure><figure><img src="assets/filo/lounge-4.jpg" alt="" loading="lazy" data-lb="24"></figure><figure><img src="assets/filo/lounge-5.jpg" alt="" loading="lazy" data-lb="25"></figure></div>
+      </div>
+      <div class="ffeat">
+        <div class="paxbig"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></i><span data-in="fo_pax" data-n="9"></span></div>
+        <ul><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><span data-i="ff_captain"></span></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><span data-i="ff_ambient"></span></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><span data-i="ff_screen"></span></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><span data-i="ff_lounge"></span></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><span data-i="ff_driver"></span></li></ul>
+        <a href="#calc" class="fbtn" data-i="nav_calc"></a>
+      </div>
+    </div>
   </article>
-  <article class="fcard">
-    <div class="fm"><img src="assets/filo/sprinter-1.jpg" alt="Tunç VIP – Mercedes-Benz Sprinter VIP" loading="lazy" data-lb="26"></div>
-    <div class="ft"><figure><img src="assets/filo/sprinter-2.jpg" alt="" loading="lazy" data-lb="27"></figure><figure><img src="assets/filo/sprinter-3.jpg" alt="" loading="lazy" data-lb="28"></figure><figure><img src="assets/filo/sprinter-4.jpg" alt="" loading="lazy" data-lb="29"></figure></div>
-    <div class="fb"><div class="ty"><span data-i="fo_bus"></span><span class="pax" data-in="fo_pax" data-n="14"></span></div><h3>Mercedes-Benz Sprinter VIP</h3><p data-i="fo_d4"></p></div>
+  <article class="frow">
+    <div class="fh"><span class="no">04</span><div><div class="ty"><span data-i="fo_bus"></span></div><h3>Mercedes-Benz Sprinter VIP</h3></div></div>
+    <div class="fbody">
+      <div class="fgal">
+        <div class="fm"><img src="assets/filo/sprinter-1.jpg" alt="Tunç VIP – Mercedes-Benz Sprinter VIP" loading="lazy" data-lb="26"></div>
+        <div class="ft"><figure><img src="assets/filo/sprinter-2.jpg" alt="" loading="lazy" data-lb="27"></figure><figure><img src="assets/filo/sprinter-3.jpg" alt="" loading="lazy" data-lb="28"></figure><figure><img src="assets/filo/sprinter-4.jpg" alt="" loading="lazy" data-lb="29"></figure></div>
+      </div>
+      <div class="ffeat">
+        <div class="paxbig"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></i><span data-in="fo_pax" data-n="14"></span></div>
+        <ul><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><span data-i="ff_leather"></span></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><span data-i="ff_table"></span></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><span data-i="ff_luggage"></span></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><span data-i="ff_groups"></span></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><span data-i="ff_driver"></span></li></ul>
+        <a href="#calc" class="fbtn" data-i="nav_calc"></a>
+      </div>
+    </div>
   </article>
-  </div>
+    </div>
 </div></section>
 
 <section class="sec" id="fleet"><div class="wrap fleet">
@@ -936,6 +982,8 @@ const FO={"tr":{"nav_vehicle":"Filomuz","veh_eb":"VIP donanım","fo_t":"Her yolc
 Object.entries(FO).forEach(([l,o])=>{if(T[l])Object.assign(T[l],o)});
 const REQ={"tr": {"ct_mail":"E-posta","b_date_req": "Lütfen transfer tarihini seçin", "b_opt": "isteğe bağlı"}, "en": {"ct_mail":"E-mail","b_date_req": "Please select the transfer date", "b_opt": "optional"}, "de": {"ct_mail":"E-Mail","b_date_req": "Bitte wählen Sie das Transferdatum", "b_opt": "optional"}, "ru": {"ct_mail":"Эл. почта","b_date_req": "Пожалуйста, выберите дату трансфера", "b_opt": "необязательно"}, "no": {"ct_mail":"E-post","b_date_req": "Velg dato for transferen", "b_opt": "valgfritt"}, "sv": {"ct_mail":"E-post","b_date_req": "Välj datum för transfern", "b_opt": "valfritt"}, "fi": {"ct_mail":"Sähköposti","b_date_req": "Valitse kuljetuksen päivämäärä", "b_opt": "valinnainen"}, "da": {"ct_mail":"E-mail","b_date_req": "Vælg dato for transferen", "b_opt": "valgfrit"}, "zh": {"ct_mail":"电子邮件","b_date_req": "请选择接送日期", "b_opt": "选填"}, "ja": {"ct_mail":"メール","b_date_req": "送迎日を選択してください", "b_opt": "任意"}, "ko": {"ct_mail":"이메일","b_date_req": "픽업 날짜를 선택해 주세요", "b_opt": "선택"}, "ar": {"ct_mail":"البريد الإلكتروني","b_date_req": "يرجى اختيار تاريخ النقل", "b_opt": "اختياري"}, "es": {"ct_mail":"Correo","b_date_req": "Seleccione la fecha del traslado", "b_opt": "opcional"}, "fr": {"ct_mail":"E-mail","b_date_req": "Veuillez choisir la date du transfert", "b_opt": "facultatif"}, "it": {"ct_mail":"E-mail","b_date_req": "Seleziona la data del transfer", "b_opt": "facoltativo"}, "pt": {"ct_mail":"E-mail","b_date_req": "Selecione a data do transfer", "b_opt": "opcional"}};
 Object.entries(REQ).forEach(([l,o])=>{if(T[l])Object.assign(T[l],o)});
+const FF={"tr": {"ff_leather": "Deri koltuklar", "ff_quiet": "Sessiz ve konforlu sürüş", "ff_business": "İş seyahatleri ve çiftler için ideal", "ff_maybach": "Maybach tasarım iç mekân", "ff_star": "Yıldızlı tavan", "ff_massage": "Masajlı kaptan koltukları", "ff_tv": "TV", "ff_captain": "Kaptan koltukları", "ff_ambient": "Ambiyans aydınlatma", "ff_screen": "Büyük ekran", "ff_lounge": "Gruplar için lounge konforu", "ff_table": "Masa", "ff_luggage": "Geniş bagaj alanı", "ff_groups": "Kalabalık gruplar için", "ff_driver": "Profesyonel şoför"}, "de": {"ff_leather": "Ledersitze", "ff_quiet": "Leise und komfortable Fahrt", "ff_business": "Ideal für Geschäftsreisen und Paare", "ff_maybach": "Innenraum im Maybach-Design", "ff_star": "Sternenhimmel", "ff_massage": "Kapitänssitze mit Massage", "ff_tv": "TV", "ff_captain": "Kapitänssitze", "ff_ambient": "Ambientebeleuchtung", "ff_screen": "Großer Bildschirm", "ff_lounge": "Lounge-Komfort für Gruppen", "ff_table": "Tisch", "ff_luggage": "Viel Gepäckraum", "ff_groups": "Für große Gruppen", "ff_driver": "Professioneller Fahrer"}, "ru": {"ff_leather": "Кожаные сиденья", "ff_quiet": "Тихая и комфортная поездка", "ff_business": "Идеально для деловых поездок и пар", "ff_maybach": "Салон в стиле Maybach", "ff_star": "Звёздный потолок", "ff_massage": "Капитанские кресла с массажем", "ff_tv": "Телевизор", "ff_captain": "Капитанские кресла", "ff_ambient": "Атмосферная подсветка", "ff_screen": "Большой экран", "ff_lounge": "Комфорт лаунжа для групп", "ff_table": "Столик", "ff_luggage": "Просторный багажный отсек", "ff_groups": "Для больших групп", "ff_driver": "Профессиональный водитель"}, "en": {"ff_leather": "Leather seats", "ff_quiet": "Quiet, comfortable ride", "ff_business": "Ideal for business trips and couples", "ff_maybach": "Maybach-style interior", "ff_star": "Starlight ceiling", "ff_massage": "Massage captain seats", "ff_tv": "TV", "ff_captain": "Captain seats", "ff_ambient": "Ambient lighting", "ff_screen": "Large screen", "ff_lounge": "Lounge comfort for groups", "ff_table": "Table", "ff_luggage": "Plenty of luggage space", "ff_groups": "For large groups", "ff_driver": "Professional chauffeur"}, "no": {"ff_leather": "Skinnseter", "ff_quiet": "Stille og komfortabel kjøring", "ff_business": "Ideell for forretningsreiser og par", "ff_maybach": "Interiør i Maybach-design", "ff_star": "Stjernehimmel", "ff_massage": "Kapteinsseter med massasje", "ff_tv": "TV", "ff_captain": "Kapteinsseter", "ff_ambient": "Stemningsbelysning", "ff_screen": "Stor skjerm", "ff_lounge": "Lounge-komfort for grupper", "ff_table": "Bord", "ff_luggage": "God bagasjeplass", "ff_groups": "For store grupper", "ff_driver": "Profesjonell sjåfør"}, "sv": {"ff_leather": "Lädersäten", "ff_quiet": "Tyst och bekväm åktur", "ff_business": "Perfekt för affärsresor och par", "ff_maybach": "Interiör i Maybach-design", "ff_star": "Stjärnhimmel", "ff_massage": "Kaptenstolar med massage", "ff_tv": "TV", "ff_captain": "Kaptenstolar", "ff_ambient": "Stämningsbelysning", "ff_screen": "Stor skärm", "ff_lounge": "Loungekomfort för grupper", "ff_table": "Bord", "ff_luggage": "Gott om bagageutrymme", "ff_groups": "För stora grupper", "ff_driver": "Professionell chaufför"}, "fi": {"ff_leather": "Nahkaistuimet", "ff_quiet": "Hiljainen ja mukava kyyti", "ff_business": "Ihanteellinen työmatkoille ja pariskunnille", "ff_maybach": "Maybach-tyylinen sisustus", "ff_star": "Tähtitaivas-katto", "ff_massage": "Kapteeninistuimet hierontatoiminnolla", "ff_tv": "TV", "ff_captain": "Kapteeninistuimet", "ff_ambient": "Tunnelmavalaistus", "ff_screen": "Suuri näyttö", "ff_lounge": "Lounge-mukavuutta ryhmille", "ff_table": "Pöytä", "ff_luggage": "Runsaasti tavaratilaa", "ff_groups": "Suurille ryhmille", "ff_driver": "Ammattikuljettaja"}, "da": {"ff_leather": "Lædersæder", "ff_quiet": "Stille og komfortabel kørsel", "ff_business": "Ideel til forretningsrejser og par", "ff_maybach": "Interiør i Maybach-design", "ff_star": "Stjernehimmel", "ff_massage": "Kaptajnsæder med massage", "ff_tv": "TV", "ff_captain": "Kaptajnsæder", "ff_ambient": "Stemningsbelysning", "ff_screen": "Stor skærm", "ff_lounge": "Lounge-komfort til grupper", "ff_table": "Bord", "ff_luggage": "Rigelig bagageplads", "ff_groups": "Til store grupper", "ff_driver": "Professionel chauffør"}, "zh": {"ff_leather": "真皮座椅", "ff_quiet": "安静舒适的乘坐体验", "ff_business": "适合商务出行和情侣", "ff_maybach": "迈巴赫风格内饰", "ff_star": "星空顶", "ff_massage": "按摩航空座椅", "ff_tv": "电视", "ff_captain": "独立航空座椅", "ff_ambient": "氛围灯", "ff_screen": "大屏幕", "ff_lounge": "团体专享休息室级舒适", "ff_table": "桌板", "ff_luggage": "宽敞行李空间", "ff_groups": "适合大型团体", "ff_driver": "专业司机"}, "ja": {"ff_leather": "レザーシート", "ff_quiet": "静かで快適な乗り心地", "ff_business": "出張やカップルに最適", "ff_maybach": "マイバッハ仕様のインテリア", "ff_star": "スターライトルーフ", "ff_massage": "マッサージ機能付きキャプテンシート", "ff_tv": "テレビ", "ff_captain": "キャプテンシート", "ff_ambient": "アンビエントライト", "ff_screen": "大型スクリーン", "ff_lounge": "グループ向けラウンジの快適さ", "ff_table": "テーブル", "ff_luggage": "広い荷物スペース", "ff_groups": "大人数のグループに", "ff_driver": "プロのドライバー"}, "ko": {"ff_leather": "가죽 시트", "ff_quiet": "조용하고 편안한 승차감", "ff_business": "비즈니스 출장과 커플에게 이상적", "ff_maybach": "마이바흐 스타일 실내", "ff_star": "스타라이트 천장", "ff_massage": "마사지 캡틴 시트", "ff_tv": "TV", "ff_captain": "캡틴 시트", "ff_ambient": "앰비언트 조명", "ff_screen": "대형 스크린", "ff_lounge": "단체를 위한 라운지급 편안함", "ff_table": "테이블", "ff_luggage": "넉넉한 수하물 공간", "ff_groups": "대규모 단체용", "ff_driver": "전문 기사"}, "ar": {"ff_leather": "مقاعد جلدية", "ff_quiet": "رحلة هادئة ومريحة", "ff_business": "مثالية لرحلات العمل والأزواج", "ff_maybach": "مقصورة بتصميم مايباخ", "ff_star": "سقف بإضاءة النجوم", "ff_massage": "مقاعد قيادية مع تدليك", "ff_tv": "تلفاز", "ff_captain": "مقاعد قيادية", "ff_ambient": "إضاءة محيطية", "ff_screen": "شاشة كبيرة", "ff_lounge": "راحة صالة كبار الزوار للمجموعات", "ff_table": "طاولة", "ff_luggage": "مساحة واسعة للأمتعة", "ff_groups": "للمجموعات الكبيرة", "ff_driver": "سائق محترف"}, "es": {"ff_leather": "Asientos de cuero", "ff_quiet": "Viaje silencioso y cómodo", "ff_business": "Ideal para viajes de negocios y parejas", "ff_maybach": "Interior estilo Maybach", "ff_star": "Techo de estrellas", "ff_massage": "Asientos capitán con masaje", "ff_tv": "TV", "ff_captain": "Asientos capitán", "ff_ambient": "Iluminación ambiental", "ff_screen": "Pantalla grande", "ff_lounge": "Confort de lounge para grupos", "ff_table": "Mesa", "ff_luggage": "Amplio espacio para equipaje", "ff_groups": "Para grupos grandes", "ff_driver": "Chófer profesional"}, "fr": {"ff_leather": "Sièges en cuir", "ff_quiet": "Trajet silencieux et confortable", "ff_business": "Idéal pour les voyages d'affaires et les couples", "ff_maybach": "Intérieur style Maybach", "ff_star": "Ciel étoilé", "ff_massage": "Sièges capitaine massants", "ff_tv": "TV", "ff_captain": "Sièges capitaine", "ff_ambient": "Éclairage d'ambiance", "ff_screen": "Grand écran", "ff_lounge": "Confort lounge pour les groupes", "ff_table": "Table", "ff_luggage": "Grand espace bagages", "ff_groups": "Pour les grands groupes", "ff_driver": "Chauffeur professionnel"}, "it": {"ff_leather": "Sedili in pelle", "ff_quiet": "Viaggio silenzioso e confortevole", "ff_business": "Ideale per viaggi d'affari e coppie", "ff_maybach": "Interni in stile Maybach", "ff_star": "Cielo stellato", "ff_massage": "Sedili capitano con massaggio", "ff_tv": "TV", "ff_captain": "Sedili capitano", "ff_ambient": "Illuminazione ambientale", "ff_screen": "Grande schermo", "ff_lounge": "Comfort lounge per gruppi", "ff_table": "Tavolino", "ff_luggage": "Ampio spazio bagagli", "ff_groups": "Per gruppi numerosi", "ff_driver": "Autista professionista"}, "pt": {"ff_leather": "Bancos em pele", "ff_quiet": "Viagem silenciosa e confortável", "ff_business": "Ideal para viagens de negócios e casais", "ff_maybach": "Interior estilo Maybach", "ff_star": "Teto estrelado", "ff_massage": "Bancos capitão com massagem", "ff_tv": "TV", "ff_captain": "Bancos capitão", "ff_ambient": "Iluminação ambiente", "ff_screen": "Ecrã grande", "ff_lounge": "Conforto lounge para grupos", "ff_table": "Mesa", "ff_luggage": "Amplo espaço para bagagem", "ff_groups": "Para grupos grandes", "ff_driver": "Motorista profissional"}};
+Object.entries(FF).forEach(([l,o])=>{if(T[l])Object.assign(T[l],o)});
 const LOCALE={de:"de-DE",ru:"ru-RU",en:"en-GB",tr:"tr-TR",no:"nb-NO",sv:"sv-SE",fi:"fi-FI",da:"da-DK",zh:"zh-CN",ja:"ja-JP",ko:"ko-KR",ar:"ar-u-nu-latn",es:"es-ES",fr:"fr-FR",it:"it-IT",pt:"pt-PT"};
 
 /* ================== MANTIK ================== */
