@@ -1134,12 +1134,22 @@ function km(a,b){
   return Math.max(CONFIG.MIN_KM,Math.round(d));
 }
 let KUR=Object.assign({},CONFIG.KUR_YEDEK);
-let PB=(()=>{try{return localStorage.getItem("pb")||"EUR"}catch(e){return "EUR"}})(); if(!["EUR","TRY","USD"].includes(PB))PB="EUR";
+/* Varsayılan para birimi dile göre: Türkçe → ₺, Avrupa dilleri → €, diğerleri → $.
+   İngilizcede tarayıcının bölgesi Avrupa ise €, değilse $. Ziyaretçi elle seçtiyse ("pb_secim") o geçerli. */
+const PB_EUR=["de","nl","fr","it","es","pt","fi","et","lv","lt","sk","cs","hu","pl","ro","bg","sr","no","sv","da","uk"];
+const AVRUPA=["GB","IE","DE","AT","CH","LI","LU","BE","NL","FR","MC","IT","SM","VA","MT","ES","AD","PT","IS","NO","SE","FI","DK","EE","LV","LT","PL","CZ","SK","HU","SI","HR","BA","RS","ME","MK","AL","GR","CY","BG","RO","MD","UA"];
+function pbVarsayilan(l){
+  if(l==="tr") return "TRY";
+  if(PB_EUR.includes(l)) return "EUR";
+  if(l==="en"){ const b=(navigator.languages||[navigator.language||""]).map(x=>(String(x).split("-")[1]||"").toUpperCase()).find(x=>/^[A-Z]{2}$/.test(x)); return AVRUPA.includes(b)?"EUR":"USD"; }
+  return "USD";
+}
+let PB=(()=>{try{return localStorage.getItem("pb_secim")}catch(e){return null}})(); if(!["EUR","TRY","USD"].includes(PB))PB=pbVarsayilan(lang);
 const PB_SYM={EUR:"€",TRY:"₺",USD:"$"};
 // € tutarı seçili para birimine çevirir: TL bir üst TL_YUVARLA'ya, $ en yakın 1'e yuvarlanır
 function conv(eur,pb){pb=pb||PB;if(pb==="TRY"){const R=CONFIG.TL_YUVARLA||100;return Math.ceil(eur*KUR.EUR/R-1e-9)*R;}if(pb==="USD")return Math.round(eur*KUR.EUR/KUR.USD);return eur;}
 const money=(eur,pb)=>fmt(conv(eur,pb),pb||PB);
-function setPB(c){PB=c;try{localStorage.setItem("pb",c)}catch(e){}document.querySelectorAll("#cursw button").forEach(b=>b.classList.toggle("on",b.dataset.c===c));
+function setPB(c,elle){PB=c;if(elle){try{localStorage.setItem("pb_secim",c)}catch(e){}}document.querySelectorAll("#cursw button").forEach(b=>b.classList.toggle("on",b.dataset.c===c));
   const cs=document.getElementById("curSym"),cc=document.getElementById("curCode");if(cs){cs.textContent=PB_SYM[c];cc.textContent=c;}document.querySelectorAll("#curs button").forEach(b=>b.classList.toggle("on",b.dataset.c===c));
   if(typeof calc==="function"){calc();table();}}
 fetch("kur.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(k=>{if(k&&k.EUR>1&&k.USD>1){KUR=k;if(typeof calc==="function"){calc();table();}}}).catch(()=>{});
@@ -1376,7 +1386,7 @@ document.querySelectorAll("#langs button").forEach(b=>b.onclick=()=>{store.set("
 
 cFrom.set(items().find(i=>i.key==="AYT"));
 applyLang(lang);
-document.querySelectorAll("#cursw button").forEach(b=>b.onclick=()=>setPB(b.dataset.c));
+document.querySelectorAll("#cursw button").forEach(b=>b.onclick=()=>setPB(b.dataset.c,true));
 setPB(PB);
 
 /* ================== PANEL VERİSİ (Supabase) ================== */
@@ -1424,7 +1434,7 @@ sbGet("vehicles?select=model,type_key,capacity,separate_tariff,features,photos&o
   const cdd=document.getElementById("curDD");
   document.getElementById("langBtn").onclick=e=>{e.stopPropagation();dr.classList.remove("open");cdd.classList.remove("open");dd.classList.toggle("open")};
   document.getElementById("curBtn").onclick=e=>{e.stopPropagation();dr.classList.remove("open");dd.classList.remove("open");cdd.classList.toggle("open")};
-  document.querySelectorAll("#curs button").forEach(b=>b.addEventListener("click",()=>{setPB(b.dataset.c);cdd.classList.remove("open")}));
+  document.querySelectorAll("#curs button").forEach(b=>b.addEventListener("click",()=>{setPB(b.dataset.c,true);cdd.classList.remove("open")}));
   document.getElementById("burger").onclick=e=>{e.stopPropagation();dd.classList.remove("open");cdd.classList.remove("open");dr.classList.toggle("open")};
   document.querySelectorAll("#langs button").forEach(b=>b.addEventListener("click",()=>{label();dd.classList.remove("open")}));
   dr.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>dr.classList.remove("open")));
