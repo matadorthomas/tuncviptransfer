@@ -13,7 +13,7 @@ import { fileURLToPath } from "node:url";
 
 const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://tuncviptransfer.com";
-const DILLER = ["de","ru","en","tr","no","sv","fi","da","zh","ja","ko","ar","es","fr","it","pt","ro","uk","lv","et","pl","zgh"];
+const DILLER = ["de","ru","en","tr","no","sv","fi","da","zh","ja","ko","ar","es","fr","it","pt","ro","uk","lv","et","pl","zgh","nl","cs","lt","hu","sk","fa","sr","bg","kk"];
 const KOK_DIL = "de";
 const PAYLASIM = { src: SITE + "/assets/paylasim.jpg", w: 1200, h: 630 };
 
@@ -35,7 +35,9 @@ const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(
 const yalin = s => String(s || "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
 const kisalt = (s, n) => { if (s.length <= n) return s; const k = s.slice(0, n - 1); return k.slice(0, k.lastIndexOf(" ")).replace(/[,;:–-]$/, "") + "…"; };
 const url = l => l ? `${SITE}/${l}/` : `${SITE}/`;
-const ogLoc = l => (LOCALE[l] || l).split("-u-")[0].replace("-", "_") + (l === "ar" ? "_AR" : "");
+const RTL = ["ar", "fa"];
+// og:locale = dil_BÖLGE (ör. sr-Latn-RS → sr_RS); bölgesi olmayan Arapça için ar_AR
+const ogLoc = l => { const p = (LOCALE[l] || l).split("-u-")[0].split("-"); const b = p.slice(1).find(x => /^[A-Z]{2}$/.test(x)); return p[0] + "_" + (b || p[0].toUpperCase()); };
 
 function metin(l, k) {
   const tl = T[l] || {}, v = tl[k] ?? T.en[k];
@@ -124,7 +126,7 @@ function govdeDoldur(src, l) {
 function sayfa(src, l, dilSayfasi) {
   const adres = dilSayfasi ? url(l) : url("");
   let s = src.replace(/<!--SEO-->[\s\S]*?<!--\/SEO-->/, seoBlok(l, adres));
-  s = s.replace(/<html\b[^>]*>/, `<html lang="${l}"${l === "ar" ? ' dir="rtl"' : ""}${dilSayfasi ? ` data-dil="${l}"` : ""}>`);
+  s = s.replace(/<html\b[^>]*>/, `<html lang="${l}"${RTL.includes(l) ? ' dir="rtl"' : ""}${dilSayfasi ? ` data-dil="${l}"` : ""}>`);
   s = govdeDoldur(s, l);
   if (dilSayfasi) {
     // Alt klasörde göreli adresler (assets/, veri.js, kur.json, panelden gelen fotoğraflar) kökten çözülsün
