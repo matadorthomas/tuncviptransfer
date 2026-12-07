@@ -337,9 +337,9 @@ tr:last-child td{border-bottom:0}
 @media (max-width:560px){.feats{grid-template-columns:1fr}.hero{padding-top:100px}.hero-bg{background-position:58% center}th,td{padding:12px}}
 
 .logo .mono{height:40px;width:auto}
-/* 31 dil: menüyü iki sütun yap (uzunsa kaydırılır), RTL düzeltmeleri */
+/* 31 dil: Türkçe adlarına göre alfabetik, iki sütun (uzunsa kaydırılır), RTL düzeltmeleri */
 .lang-menu button{padding:8px 10px;font-size:13.5px;white-space:nowrap}
-.open>.lang-menu,.lang-dd.open .lang-menu{display:grid!important;grid-template-columns:1fr 1fr;gap:2px;min-width:300px;max-height:min(70vh,560px);overflow-y:auto}
+.open>.lang-menu,.lang-dd.open .lang-menu{display:grid!important;grid-template-columns:1fr 1fr;gap:2px;min-width:300px;max-height:min(85vh,640px);overflow-y:auto}
 #langs{grid-auto-flow:column;grid-template-rows:repeat(16,auto)}
 [dir=rtl] .lang-menu{right:auto;left:0}
 .cur-dd{position:relative}.cur-dd.open .cur-menu{grid-template-columns:1fr!important;min-width:190px}
@@ -404,7 +404,7 @@ tr:last-child td{border-bottom:0}
     </div>
     <div class="lang-dd" id="langDD">
       <button class="pill" id="langBtn" type="button" aria-haspopup="true"><span id="langFlag">🇩🇪</span><span id="langCode">DE</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6"/></svg></button>
-      <div class="lang-menu" id="langs"><button data-l="ar">🇸🇦 العربية</button><button data-l="bg">🇧🇬 Български</button><button data-l="cs">🇨🇿 Čeština</button><button data-l="da">🇩🇰 Dansk</button><button data-l="de">🇩🇪 Deutsch</button><button data-l="et">🇪🇪 Eesti</button><button data-l="en">🇬🇧 English</button><button data-l="es">🇪🇸 Español</button><button data-l="fa">🇮🇷 فارسی</button><button data-l="fr">🇫🇷 Français</button><button data-l="ko">🇰🇷 한국어</button><button data-l="it">🇮🇹 Italiano</button><button data-l="lv">🇱🇻 Latviešu</button><button data-l="lt">🇱🇹 Lietuvių</button><button data-l="hu">🇭🇺 Magyar</button><button data-l="nl">🇳🇱 Nederlands</button><button data-l="ja">🇯🇵 日本語</button><button data-l="no">🇳🇴 Norsk</button><button data-l="pl">🇵🇱 Polski</button><button data-l="pt">🇵🇹 Português</button><button data-l="kk">🇰🇿 Қазақша</button><button data-l="ro">🇲🇩 Română (Moldova)</button><button data-l="ru">🇷🇺 Русский</button><button data-l="sk">🇸🇰 Slovenčina</button><button data-l="sr">🇷🇸 Srpski</button><button data-l="fi">🇫🇮 Suomi</button><button data-l="sv">🇸🇪 Svenska</button><button data-l="zgh">ⵣ ⵜⴰⵎⴰⵣⵉⵖⵜ</button><button data-l="tr">🇹🇷 Türkçe</button><button data-l="uk">🇺🇦 Українська</button><button data-l="zh">🇨🇳 中文</button></div>
+      <div class="lang-menu" id="langs"><button data-l="de">🇩🇪 Deutsch</button><button data-l="ar">🇸🇦 العربية</button><button data-l="bg">🇧🇬 Български</button><button data-l="cs">🇨🇿 Čeština</button><button data-l="zh">🇨🇳 中文</button><button data-l="da">🇩🇰 Dansk</button><button data-l="et">🇪🇪 Eesti</button><button data-l="fa">🇮🇷 فارسی</button><button data-l="nl">🇳🇱 Nederlands</button><button data-l="fi">🇫🇮 Suomi</button><button data-l="fr">🇫🇷 Français</button><button data-l="en">🇬🇧 English</button><button data-l="es">🇪🇸 Español</button><button data-l="sv">🇸🇪 Svenska</button><button data-l="it">🇮🇹 Italiano</button><button data-l="ja">🇯🇵 日本語</button><button data-l="kk">🇰🇿 Қазақша</button><button data-l="ko">🇰🇷 한국어</button><button data-l="pl">🇵🇱 Polski</button><button data-l="lv">🇱🇻 Latviešu</button><button data-l="lt">🇱🇹 Lietuvių</button><button data-l="hu">🇭🇺 Magyar</button><button data-l="no">🇳🇴 Norsk</button><button data-l="pt">🇵🇹 Português</button><button data-l="ro">🇲🇩 Română (Moldova)</button><button data-l="ru">🇷🇺 Русский</button><button data-l="sr">🇷🇸 Srpski</button><button data-l="sk">🇸🇰 Slovenčina</button><button data-l="zgh">ⵣ ⵜⴰⵎⴰⵣⵉⵖⵜ</button><button data-l="tr">🇹🇷 Türkçe</button><button data-l="uk">🇺🇦 Українська</button></div>
     </div>
     <button class="pill burger" id="burger" type="button" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
