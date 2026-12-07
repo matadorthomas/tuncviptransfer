@@ -117,6 +117,8 @@ header{position:absolute;inset:0 0 auto 0;z-index:30;color:#fff;background:linea
 .drawer.open{display:block}
 .drawer a{display:block;padding:11px 12px;border-radius:9px;color:#14202e;font-weight:700;font-size:14.5px}
 .drawer a:hover{background:#f6ece1}
+.pill.b2b{text-decoration:none;letter-spacing:.5px}.drawer .b2b-m{display:none;border-top:1px solid #eee;margin-top:4px;color:#8a5a2b}
+@media (max-width:760px){.pill.b2b{display:none}.drawer .b2b-m{display:block}}
 /* hero */
 .hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:110px 0 70px;color:var(--txt);overflow:hidden;
  background:radial-gradient(900px 420px at 50% 115%,rgba(200,137,75,.35),transparent 70%),radial-gradient(700px 400px at 85% 0%,#17324d,transparent 70%),linear-gradient(180deg,#050d17,#0a1c2e 60%,#0d2236)}
@@ -338,6 +340,7 @@ tr:last-child td{border-bottom:0}
 /* 31 dil: menüyü iki sütun yap (uzunsa kaydırılır), RTL düzeltmeleri */
 .lang-menu button{padding:8px 10px;font-size:13.5px;white-space:nowrap}
 .open>.lang-menu,.lang-dd.open .lang-menu{display:grid!important;grid-template-columns:1fr 1fr;gap:2px;min-width:300px;max-height:min(70vh,560px);overflow-y:auto}
+#langs{grid-auto-flow:column;grid-template-rows:repeat(16,auto)}
 [dir=rtl] .lang-menu{right:auto;left:0}
 .cur-dd{position:relative}.cur-dd.open .cur-menu{grid-template-columns:1fr!important;min-width:190px}
 #curSym{font-weight:800;color:var(--bronze2)}
@@ -394,18 +397,19 @@ tr:last-child td{border-bottom:0}
     <a href="/uk/#calc" data-i="nav_calc">Калькулятор ціни</a><a href="/uk/#filo" data-i="nav_vehicle">Наш автопарк</a><a href="/uk/#regions" data-i="nav_regions">Ціни</a><a href="/uk/#hotels" class="js-hl-nav">Готелі</a><a href="/uk/#faq" data-i="nav_faq">Питання</a><a href="/uk/#contact" data-i="nav_contact">Контакти</a>
   </nav>
   <div class="hdr-r">
+    <a class="pill b2b" href="https://panel.tuncviptransfer.com/" target="_blank" rel="noopener" title="B2B · Partner login"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>B2B</span></a>
     <div class="lang-dd cur-dd" id="curDD">
       <button class="pill" id="curBtn" type="button" aria-haspopup="true" aria-label="€ / ₺ / $"><span id="curSym">€</span><span id="curCode" class="cc">EUR</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6"/></svg></button>
       <div class="lang-menu cur-menu" id="curs"><button data-c="EUR">€&nbsp; EUR – Euro</button><button data-c="TRY">₺&nbsp; TRY – Türk lirası</button><button data-c="USD">$&nbsp; USD – US Dollar</button></div>
     </div>
     <div class="lang-dd" id="langDD">
       <button class="pill" id="langBtn" type="button" aria-haspopup="true"><span id="langFlag">🇩🇪</span><span id="langCode">DE</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6"/></svg></button>
-      <div class="lang-menu" id="langs"><button data-l="de">🇩🇪 Deutsch</button><button data-l="ru">🇷🇺 Русский</button><button data-l="en">🇬🇧 English</button><button data-l="tr">🇹🇷 Türkçe</button><button data-l="no">🇳🇴 Norsk</button><button data-l="sv">🇸🇪 Svenska</button><button data-l="fi">🇫🇮 Suomi</button><button data-l="da">🇩🇰 Dansk</button><button data-l="es">🇪🇸 Español</button><button data-l="fr">🇫🇷 Français</button><button data-l="it">🇮🇹 Italiano</button><button data-l="pt">🇵🇹 Português</button><button data-l="zh">🇨🇳 中文</button><button data-l="ja">🇯🇵 日本語</button><button data-l="ko">🇰🇷 한국어</button><button data-l="ar">🇸🇦 العربية</button><button data-l="ro">🇲🇩 Română (Moldova)</button><button data-l="uk">🇺🇦 Українська</button><button data-l="lv">🇱🇻 Latviešu</button><button data-l="et">🇪🇪 Eesti</button><button data-l="pl">🇵🇱 Polski</button><button data-l="zgh">ⵣ ⵜⴰⵎⴰⵣⵉⵖⵜ</button><button data-l="nl">🇳🇱 Nederlands</button><button data-l="cs">🇨🇿 Čeština</button><button data-l="lt">🇱🇹 Lietuvių</button><button data-l="hu">🇭🇺 Magyar</button><button data-l="sk">🇸🇰 Slovenčina</button><button data-l="fa">🇮🇷 فارسی</button><button data-l="sr">🇷🇸 Srpski</button><button data-l="bg">🇧🇬 Български</button><button data-l="kk">🇰🇿 Қазақша</button></div>
+      <div class="lang-menu" id="langs"><button data-l="ar">🇸🇦 العربية</button><button data-l="bg">🇧🇬 Български</button><button data-l="cs">🇨🇿 Čeština</button><button data-l="da">🇩🇰 Dansk</button><button data-l="de">🇩🇪 Deutsch</button><button data-l="et">🇪🇪 Eesti</button><button data-l="en">🇬🇧 English</button><button data-l="es">🇪🇸 Español</button><button data-l="fa">🇮🇷 فارسی</button><button data-l="fr">🇫🇷 Français</button><button data-l="ko">🇰🇷 한국어</button><button data-l="it">🇮🇹 Italiano</button><button data-l="lv">🇱🇻 Latviešu</button><button data-l="lt">🇱🇹 Lietuvių</button><button data-l="hu">🇭🇺 Magyar</button><button data-l="nl">🇳🇱 Nederlands</button><button data-l="ja">🇯🇵 日本語</button><button data-l="no">🇳🇴 Norsk</button><button data-l="pl">🇵🇱 Polski</button><button data-l="pt">🇵🇹 Português</button><button data-l="kk">🇰🇿 Қазақша</button><button data-l="ro">🇲🇩 Română (Moldova)</button><button data-l="ru">🇷🇺 Русский</button><button data-l="sk">🇸🇰 Slovenčina</button><button data-l="sr">🇷🇸 Srpski</button><button data-l="fi">🇫🇮 Suomi</button><button data-l="sv">🇸🇪 Svenska</button><button data-l="zgh">ⵣ ⵜⴰⵎⴰⵣⵉⵖⵜ</button><button data-l="tr">🇹🇷 Türkçe</button><button data-l="uk">🇺🇦 Українська</button><button data-l="zh">🇨🇳 中文</button></div>
     </div>
     <button class="pill burger" id="burger" type="button" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
   <nav class="drawer" id="drawer">
-    <a href="/uk/#calc" data-i="nav_calc">Калькулятор ціни</a><a href="/uk/#filo" data-i="nav_vehicle">Наш автопарк</a><a href="/uk/#regions" data-i="nav_regions">Ціни</a><a href="/uk/#hotels" class="js-hl-nav">Готелі</a><a href="/uk/#faq" data-i="nav_faq">Питання</a><a href="/uk/#contact" data-i="nav_contact">Контакти</a><a href="/uk/#" class="js-wa">WhatsApp</a>
+    <a href="/uk/#calc" data-i="nav_calc">Калькулятор ціни</a><a href="/uk/#filo" data-i="nav_vehicle">Наш автопарк</a><a href="/uk/#regions" data-i="nav_regions">Ціни</a><a href="/uk/#hotels" class="js-hl-nav">Готелі</a><a href="/uk/#faq" data-i="nav_faq">Питання</a><a href="/uk/#contact" data-i="nav_contact">Контакти</a><a href="/uk/#" class="js-wa">WhatsApp</a><a href="https://panel.tuncviptransfer.com/" class="b2b-m" target="_blank" rel="noopener">B2B Panel</a>
   </nav>
 </div></header>
 
