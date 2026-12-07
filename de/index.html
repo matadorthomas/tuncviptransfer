@@ -4,6 +4,19 @@
 <meta charset="UTF-8">
 <base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Yayın dışı (bakım) kontrolü: panelde Site bölümünden site kapatıldıysa ziyaretçi hemen /bakim.html'e gider.
+     Ayar okunamazsa (ağ hatası) en geç 2,5 sn sonra sayfa normal açılır; asıl güvence sunucudaki dosyaların kaldırılmasıdır (bakim.yml). -->
+<style id="bkGizle">html{visibility:hidden}</style>
+<noscript><style>html{visibility:visible!important}</style></noscript>
+<script>
+(function(){
+  var ac=function(){var s=document.getElementById("bkGizle");if(s)s.remove();},t=setTimeout(ac,2500);
+  fetch("https://pvlodbjwuzfaudmicsvt.supabase.co/rest/v1/settings?select=b:data->bakim&id=eq.1",{headers:{apikey:"sb_publishable_erSxOqleRMdufY3oNAXaeA_UuXN0NU3"},cache:"no-store"})
+    .then(function(r){return r.json();})
+    .then(function(r){var b=r&&r[0]&&r[0].b;clearTimeout(t);if(b&&b.kapali===true)location.replace("/bakim.html");else ac();})
+    .catch(function(){clearTimeout(t);ac();});
+})();
+</script>
 <!--SEO-->
 <title>Ihr privater VIP-Transfer in den Regionen Antalya &amp; Muğla | Tunç VIP Transfer</title>
 <meta name="description" content="Vom Flughafen direkt in Ihr Hotel – privat, komfortabel und zum transparenten Preis. Wir fahren zu allen Hotels von Dalyan und Fethiye bis Alanya.">

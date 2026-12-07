@@ -22,7 +22,10 @@ jobs:
         with:
           node-version: 22
       - name: Sayfaları üret
-        run: node scripts/diller.mjs
+        run: |
+          # Site panelden yayından kaldırıldıysa (bakim.yml) sayfalar üretilmez
+          if grep -q '"kapali": *true' durum.json 2>/dev/null; then echo "Site yayın dışı; atlandı."; exit 0; fi
+          node scripts/diller.mjs
       - name: Değiştiyse kaydet
         run: |
           git add -A index.html sitemap.xml robots.txt */index.html
