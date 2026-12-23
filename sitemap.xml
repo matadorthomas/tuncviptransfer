@@ -1120,4 +1120,16 @@
     <xhtml:link rel="alternate" hreflang="kk" href="https://tuncviptransfer.com/kk/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tuncviptransfer.com/"/>
   </url>
+  <url>
+    <loc>https://tuncviptransfer.com/tr/belek-transfer/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tuncviptransfer.com/tr/belek-transfer/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tuncviptransfer.com/en/belek-transfer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tuncviptransfer.com/en/belek-transfer/"/>
+  </url>
+  <url>
+    <loc>https://tuncviptransfer.com/en/belek-transfer/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tuncviptransfer.com/tr/belek-transfer/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tuncviptransfer.com/en/belek-transfer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tuncviptransfer.com/en/belek-transfer/"/>
+  </url>
 </urlset>

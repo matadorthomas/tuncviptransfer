@@ -3,6 +3,7 @@
 // Üretilenler:
 //   index.html          → <head> içindeki <!--SEO-->…<!--/SEO--> bloğu ve Almanca ön metinler (kök = x-default)
 //   <dil>/index.html    → 22 dilin her biri için kendi adresi, başlığı, açıklaması, hreflang ve schema.org verisi
+//   <dil>/<bölge>-transfer/index.html → bölge sayfaları (içerik: scripts/bolge.mjs)
 //   sitemap.xml, robots.txt
 // index.html her değiştiğinde yeniden çalıştırılmalı (GitHub Action "diller" bunu push'ta kendisi yapar).
 // Bağımlılığı yok; yalnızca Node.js.
@@ -10,6 +11,7 @@ import fs from "node:fs";
 import vm from "node:vm";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { bolgeSayfalari, bolgeLinkleri } from "./bolge.mjs";
 
 const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://tuncviptransfer.com";
@@ -63,7 +65,7 @@ const ctx = vm.createContext({ console });
 vm.runInContext(oku("veri.js"), ctx);
 vm.runInContext(parca("const CONFIG", "/* ================== MANTIK"), ctx);
 vm.runInContext(parca("const HL_T={", "\n};"), ctx);
-const { T, HL_T, LOCALE, CONFIG } = vm.runInContext("({T,HL_T,LOCALE,CONFIG})", ctx);
+const { T, HL_T, LOCALE, CONFIG, PLACES, HOTELS } = vm.runInContext("({T,HL_T,LOCALE,CONFIG,PLACES,HOTELS})", ctx);
 
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const yalin = s => String(s || "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
@@ -162,6 +164,7 @@ function sayfa(src, l, dilSayfasi) {
   let s = src.replace(/<!--SEO-->[\s\S]*?<!--\/SEO-->/, seoBlok(l, adres));
   s = s.replace(/<html\b[^>]*>/, `<html lang="${l}"${RTL.includes(l) ? ' dir="rtl"' : ""}${dilSayfasi ? ` data-dil="${l}"` : ""}>`);
   s = govdeDoldur(s, l);
+  s = s.replace(/<!--BOLGE-->[\s\S]*?<!--\/BOLGE-->/, () => `<!--BOLGE-->${dilSayfasi ? bolgeLinkleri(l) : ""}<!--/BOLGE-->`);
   if (dilSayfasi) {
     // Alt klasörde göreli adresler (assets/, veri.js, kur.json, panelden gelen fotoğraflar) kökten çözülsün
     s = s.replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n<base href="/">');
@@ -182,14 +185,22 @@ for (const l of DILLER) {
   yaz(`${l}/index.html`, sayfa(html, l, true));
 }
 
+/* ---- Bölge sayfaları ---- */
+const bakimBlok = html.slice(html.indexOf("<!-- Yayın dışı (bakım)"), html.indexOf("<!--SEO-->")).trim();
+if (!bakimBlok.startsWith("<!--")) throw new Error("bakım bloğu bulunamadı");
+// Ön fiyatlar için yedek kur kullanılır (her gün yeniden üretim olmasın); sayfa açılınca kur.json'dan yenilenir
+const bolgeler = bolgeSayfalari({ PLACES, HOTELS, CONFIG, KUR: CONFIG.KUR_YEDEK, SITE, PAYLASIM, bakimBlok, esc, ogLoc });
+for (const b of bolgeler) yaz(b.yol, b.html);
+
 /* ---- sitemap.xml ve robots.txt ---- */
 const alt = DILLER.filter(d => T[d]);
 const altLinks = "\n" + alt.map(d => `    <xhtml:link rel="alternate" hreflang="${d}" href="${url(d)}"/>`).join("\n") + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${url("")}"/>`;
 const sm = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${["", ...alt].map(d => `  <url>\n    <loc>${url(d)}</loc>${altLinks}\n  </url>`).join("\n")}
+${bolgeler.map(b => `  <url>\n    <loc>${b.adres}</loc>\n${b.alt.map(([d, u]) => `    <xhtml:link rel="alternate" hreflang="${d}" href="${u}"/>`).join("\n")}\n  </url>`).join("\n")}
 </urlset>
 `;
 yaz("sitemap.xml", sm);
 yaz("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
-console.log(`Tamam: kök + ${alt.length} dil sayfası, sitemap.xml, robots.txt`);
+console.log(`Tamam: kök + ${alt.length} dil sayfası, ${bolgeler.length} bölge sayfası, sitemap.xml, robots.txt`);

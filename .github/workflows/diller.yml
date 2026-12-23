@@ -4,7 +4,7 @@ name: Dil sayfaları
 on:
   push:
     branches: [main]
-    paths: ["index.html", "veri.js", "scripts/diller.mjs"]
+    paths: ["index.html", "veri.js", "scripts/diller.mjs", "scripts/bolge.mjs"]
   workflow_dispatch:
 
 permissions:
@@ -28,7 +28,7 @@ jobs:
           node scripts/diller.mjs
       - name: Değiştiyse kaydet
         run: |
-          git add -A index.html sitemap.xml robots.txt */index.html
+          git add -A index.html sitemap.xml robots.txt */index.html */*/index.html
           if git diff --cached --quiet; then echo "Değişiklik yok."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

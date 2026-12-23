@@ -352,6 +352,7 @@ tr:last-child td{border-bottom:0}
 /* 31 dil: Türkçe adlarına göre alfabetik, iki sütun (uzunsa kaydırılır), RTL düzeltmeleri */
 .lang-menu button,.lang-menu a{padding:8px 10px;font-size:13.5px;white-space:nowrap}
 .open>.lang-menu,.lang-dd.open .lang-menu{display:grid!important;grid-template-columns:1fr 1fr;gap:2px;min-width:300px;max-height:min(85vh,640px);overflow-y:auto}
+.blinks:not(:has(a)){display:none}.blinks{margin-top:16px;display:flex;gap:10px 22px;flex-wrap:wrap}.blink{font-weight:700;color:#96591f;text-decoration:underline;text-underline-offset:3px}
 #langs{grid-auto-flow:column;grid-template-rows:repeat(16,auto)}
 [dir=rtl] .lang-menu{right:auto;left:0}
 .cur-dd{position:relative}.cur-dd.open .cur-menu{grid-template-columns:1fr!important;min-width:190px}
@@ -592,6 +593,7 @@ tr:last-child td{border-bottom:0}
     <tbody id="rtable"></tbody>
   </table></div>
   <p class="tnote" id="tnote"></p>
+  <p class="blinks"><!--BOLGE--><!--/BOLGE--></p>
 </div></section>
 
 <section class="sec soft"><div class="wrap">
@@ -1398,6 +1400,8 @@ document.querySelectorAll("#langs a").forEach(b=>b.onclick=()=>{store.set("lang"
 
 
 cFrom.set(items().find(i=>i.key==="AYT"));
+/* bölge sayfalarından gelen ?to=belek: varış yeri hazır seçilir */
+(()=>{const y=byId[new URLSearchParams(location.search).get("to")],i=y&&items().find(i=>i.key===y.id);if(i)cTo.set(i)})();
 applyLang(lang);
 document.querySelectorAll("#cursw button").forEach(b=>b.onclick=()=>setPB(b.dataset.c,true));
 setPB(PB);
