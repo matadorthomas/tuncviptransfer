@@ -6,7 +6,7 @@
 const ORTAK = {
   tr: {
     ana: "Ana sayfa", hesap: "Fiyat hesapla", wa: "WhatsApp ile sor", kisi: "1–{n} kişi", kisi2: "{n} kişiden fazla",
-    tekYon: "Tek yön, araç başı tahmini fiyat", yol: "Süre", mesafe: "Mesafe", yaklasik: "yaklaşık {n} km", sure: "{a}–{b} dk, trafiğe göre",
+    tekYon: "Tek yön, araç başı tahmini fiyat", mesafe: "Mesafe", yaklasik: "yaklaşık {n} km",
     th: ["Nereden", "Nereye", "Mesafe", "Tahmini fiyat"], fiyatT: "Transfer fiyatları",
     fiyatN: "Fiyatlar {n} kişiye kadar, araç başı ve tek yöndür; Mercedes-Benz V-Class VIP, V-Class VIP King ve Sprinter VIP için geçerlidir. BMW 5 Serisi ve Sprinter VIP Lounge ayrı tarifelidir. Mesafeler yaklaşıktır, kesin fiyat rezervasyonda onaylanır.",
     otelT: "Transfer yaptığımız oteller", otelP: "Oteliniz listede yoksa da gideriz. Hesaplayıcıda adını yazmanız yeterli.",
@@ -16,7 +16,7 @@ const ORTAK = {
   },
   en: {
     ana: "Home", hesap: "Calculate price", wa: "Ask on WhatsApp", kisi: "1–{n} people", kisi2: "More than {n} people",
-    tekYon: "Estimated price per vehicle, one way", yol: "Drive time", mesafe: "Distance", yaklasik: "about {n} km", sure: "{a}–{b} min, depending on traffic",
+    tekYon: "Estimated price per vehicle, one way", mesafe: "Distance", yaklasik: "about {n} km",
     th: ["From", "To", "Distance", "Estimated price"], fiyatT: "Transfer prices",
     fiyatN: "Prices are per vehicle, one way, for up to {n} people. They apply to the Mercedes-Benz V-Class VIP, V-Class VIP King and Sprinter VIP. The BMW 5 Series and Sprinter VIP Lounge have a separate tariff. Distances are approximate and the final price is confirmed on booking.",
     otelT: "Hotels we drive to", otelP: "Hotel not listed? We still go there. Just type its name into the calculator.",
@@ -26,7 +26,7 @@ const ORTAK = {
   },
   de: {
     ana: "Startseite", hesap: "Preis berechnen", wa: "Per WhatsApp fragen", kisi: "1–{n} Personen", kisi2: "Mehr als {n} Personen",
-    tekYon: "Richtpreis pro Fahrzeug, einfache Fahrt", yol: "Fahrzeit", mesafe: "Strecke", yaklasik: "ca. {n} km", sure: "{a}–{b} Min., je nach Verkehr",
+    tekYon: "Richtpreis pro Fahrzeug, einfache Fahrt", mesafe: "Strecke", yaklasik: "ca. {n} km",
     th: ["Von", "Nach", "Strecke", "Richtpreis"], fiyatT: "Transferpreise",
     fiyatN: "Die Preise gelten pro Fahrzeug und einfache Fahrt für bis zu {n} Personen, für die Mercedes-Benz V-Klasse VIP, V-Klasse VIP King und den Sprinter VIP. Für den BMW 5er und den Sprinter VIP Lounge gilt ein eigener Tarif. Die Entfernungen sind ungefähre Angaben, der Endpreis wird bei der Buchung bestätigt.",
     otelT: "Hotels, die wir anfahren", otelP: "Ihr Hotel ist nicht dabei? Wir fahren trotzdem hin. Geben Sie einfach den Namen im Preisrechner ein.",
@@ -36,7 +36,7 @@ const ORTAK = {
   },
   ru: {
     ana: "Главная", hesap: "Рассчитать цену", wa: "Спросить в WhatsApp", kisi: "1–{n} человек", kisi2: "Больше {n} человек",
-    tekYon: "Ориентировочная цена за автомобиль, в одну сторону", yol: "Время в пути", mesafe: "Расстояние", yaklasik: "около {n} км", sure: "{a}–{b} мин, зависит от пробок",
+    tekYon: "Ориентировочная цена за автомобиль, в одну сторону", mesafe: "Расстояние", yaklasik: "около {n} км",
     th: ["Откуда", "Куда", "Расстояние", "Примерная цена"], fiyatT: "Цены на трансфер",
     fiyatN: "Цены указаны за автомобиль в одну сторону, до {n} человек, для Mercedes-Benz V-Class VIP, V-Class VIP King и Sprinter VIP. Для BMW 5 серии и Sprinter VIP Lounge действует отдельный тариф. Расстояния приблизительные, окончательная цена подтверждается при бронировании.",
     otelT: "Отели, в которые мы возим", otelP: "Вашего отеля нет в списке? Мы всё равно вас отвезём. Просто введите его название в калькулятор.",
@@ -47,11 +47,10 @@ const ORTAK = {
 };
 
 // Alanlar: rota = [nereden, nereye] (veri.js PLACES kimlikleri); oteller = bölge → [veri.js'teki ad, görünen ad];
-// sure = [en az, en çok] dakika, yalnızca doğrulanmışsa (yoksa sayfada süre gösterilmez).
 // Metinlerde {km} havalimanından, {gzp} Gazipaşa Havalimanı'ndan mesafedir.
 export const BOLGELER = [
   {
-    id: "belek", yol: "belek-transfer", sure: [35, 45],
+    id: "belek", yol: "belek-transfer",
     rota: [["AYT", "belek"], ["AYT", "kadriye"], ["AYT", "bogazkent"], ["belek", "kaleici"], ["belek", "side"], ["GZP", "belek"]],
     oteller: {
       belek: [["Adam Eve"], ["BELCONTI RESORT HOTEL", "Belconti Resort"], ["Cornelia Diamond Golf Resort & Spa"], ["Gloria Verde Resort"], ["Güral Premier Belek"], ["Limak Atlantis Deluxe Hotel & Resort"], ["Maxx Royal Belek"], ["Paloma Grida"], ["Papillon Ayscha"], ["Pine Beach Belek"], ["Rixos Park Belek"], ["Susesi Luxury Resort"], ["Voyage Belek Golf & Spa"]],
@@ -64,7 +63,7 @@ export const BOLGELER = [
       giris: "Uçaktan inin, şoförünüz sizi isim tabelasıyla karşılasın ve doğrudan otelinize götürsün. Araç yalnızca size özeldir, yolda başka otele uğramaz.",
       metinT: "Havalimanından Belek'e yol",
       metin: ["Belek, Antalya Havalimanı'nın doğusunda, Serik ilçesindedir. Yol D400 üzerinden Aksu ve Serik yönünde ilerler, sonra sahildeki otellere iner.", "Bölgenin otelleri üç yere yayılır: batıda Kadriye, ortada Belek, doğuda Boğazkent. Otelinizin adını yazarsanız doğru bölgenin fiyatını görürsünüz.", "Golf için geliyorsanız çanta sayısını rezervasyonda yazın, uygun aracı birlikte seçelim."],
-      sss: [["Antalya Havalimanı'ndan Belek ne kadar sürer?", "Yaklaşık {km} km'dir ve trafiğe göre genelde {a}–{b} dakika sürer. Yaz aylarında ve hafta sonlarında daha uzun sürebilir."]],
+      sss: [["Antalya Havalimanı'ndan Belek ne kadar sürer?", "Yaklaşık {km} km'dir. En hızlı yoldan gideriz, süre güncel trafik durumuna göre değişir."]],
       waMesaj: "Merhaba! Antalya Havalimanı – Belek transferi hakkında bilgi almak istiyorum.",
     },
     en: {
@@ -73,7 +72,7 @@ export const BOLGELER = [
       giris: "Step off the plane, meet your driver at the name sign and go straight to your hotel. The vehicle is yours alone, with no stops at other hotels.",
       metinT: "The drive from the airport to Belek",
       metin: ["Belek lies east of Antalya Airport, in the Serik district. The route follows the D400 past Aksu towards Serik, then turns down to the hotels on the coast.", "The area's hotels are spread over three places: Kadriye in the west, Belek in the middle and Boğazkent in the east. Type in your hotel's name to see the price for the right one.", "Coming to play golf? Tell us how many bags you have when booking and we'll choose a suitable vehicle together."],
-      sss: [["How long does it take from Antalya Airport to Belek?", "It is about {km} km and usually takes {a}–{b} minutes, depending on traffic. Allow more time in summer and at weekends."]],
+      sss: [["How long does it take from Antalya Airport to Belek?", "It is about {km} km. We take the fastest route, and the journey time depends on current traffic."]],
       waMesaj: "Hello! I would like information about a transfer from Antalya Airport to Belek.",
     },
     de: {
@@ -82,7 +81,7 @@ export const BOLGELER = [
       giris: "Ihr Fahrer empfängt Sie mit Namensschild und bringt Sie direkt ins Hotel. Das Fahrzeug ist nur für Sie reserviert, ohne Stopps an anderen Hotels.",
       metinT: "Der Weg vom Flughafen nach Belek",
       metin: ["Belek liegt östlich des Flughafens Antalya im Landkreis Serik. Die Strecke führt über die D400 an Aksu vorbei Richtung Serik und dann hinunter zu den Hotels an der Küste.", "Die Hotels verteilen sich auf drei Orte: Kadriye im Westen, Belek in der Mitte und Boğazkent im Osten. Geben Sie Ihren Hotelnamen ein, um den passenden Preis zu sehen.", "Sie kommen zum Golfen? Nennen Sie uns bei der Buchung die Zahl Ihrer Golfbags, dann wählen wir gemeinsam das passende Fahrzeug."],
-      sss: [["Wie lange dauert die Fahrt vom Flughafen Antalya nach Belek?", "Die Strecke ist etwa {km} km lang und dauert je nach Verkehr meist {a}–{b} Minuten. Im Sommer und am Wochenende kann es länger dauern."]],
+      sss: [["Wie lange dauert die Fahrt vom Flughafen Antalya nach Belek?", "Die Strecke ist etwa {km} km lang. Wir nehmen die schnellste Route, die Fahrzeit hängt von der aktuellen Verkehrslage ab."]],
       waMesaj: "Hallo! Ich hätte gern Informationen zum Transfer vom Flughafen Antalya nach Belek.",
     },
     ru: {
@@ -91,7 +90,7 @@ export const BOLGELER = [
       giris: "Водитель встретит вас с именной табличкой и отвезёт прямо в отель. Автомобиль только для вас, без заездов в другие отели.",
       metinT: "Дорога из аэропорта в Белек",
       metin: ["Белек расположен к востоку от аэропорта Анталии, в районе Серик. Дорога идёт по трассе D400 мимо Аксу в сторону Серика, а затем спускается к отелям на побережье.", "Отели находятся в трёх местах: Кадрие на западе, Белек в центре и Богазкент на востоке. Введите название отеля, чтобы увидеть точную цену для вашего места.", "Едете играть в гольф? Укажите при бронировании количество сумок, и мы вместе подберём подходящий автомобиль."],
-      sss: [["Сколько ехать из аэропорта Анталии в Белек?", "Расстояние около {km} км, дорога обычно занимает {a}–{b} минут в зависимости от пробок. Летом и в выходные может потребоваться больше времени."]],
+      sss: [["Сколько ехать из аэропорта Анталии в Белек?", "Расстояние около {km} км. Мы едем самым быстрым маршрутом, время в пути зависит от текущей ситуации на дорогах."]],
       waMesaj: "Здравствуйте! Хочу узнать о трансфере из аэропорта Анталии в Белек.",
     },
   },
@@ -541,7 +540,7 @@ export function bolgeSayfalari({ PLACES, HOTELS, CONFIG, KUR, SITE, PAYLASIM, ba
     const alt = [...dilleri(b).map(l => [l, url(l)]), ["x-default", url(b.en ? "en" : dilleri(b)[0])]];
     for (const l of dilleri(b)) {
       const o = ORTAK[l], m = b[l], adres = url(l), hava = b.hava || "AYT", anaKm = km(hava, b.id), n = CONFIG.KALABALIK.KISI_UST;
-      const deg = { a: b.sure?.[0], b: b.sure?.[1], km: anaKm, gzp: km("GZP", b.id), dlm: km("DLM", b.id), n };
+      const deg = { km: anaKm, gzp: km("GZP", b.id), dlm: km("DLM", b.id), n };
       const kisiYaz = s => esc(s).replace("{n}", `<span data-kisi>${n}</span>`);
       const fiyat = (d, k) => { const p = fiyatYaz(fiyatHesap(d, k, C), C, KUR, l); return `<span class="f" data-km="${d}" data-k="${k ? 1 : 0}"><b>${p[0]}</b><small>${p[1]}</small></span>`; };
       const wa = `https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(m.waMesaj)}`, hesap = `/${l}/?${b.hava ? `from=${b.hava}&amp;` : ""}to=${b.id}#calc`;
@@ -619,7 +618,7 @@ ${P.ust}
 <div class="card bfiyat"><div class="k">${o.tekYon}</div>
 <div class="s"><span>${kisiYaz(o.kisi)}</span>${fiyat(anaKm, false)}</div>
 <div class="s"><span>${kisiYaz(o.kisi2)}</span>${fiyat(anaKm, true)}</div>
-<dl><dt>${o.mesafe}</dt><dd>${dol(o.yaklasik, { n: anaKm })}</dd>${b.sure ? `<dt>${o.yol}</dt><dd>${dol(o.sure, deg)}</dd>` : ""}</dl></div>
+<dl><dt>${o.mesafe}</dt><dd>${dol(o.yaklasik, { n: anaKm })}</dd></dl></div>
 </div></section>
 <main>
 <section class="sec"><div class="wrap"><div class="ce">${esc(m.ad)}</div><h2 class="sh">${o.fiyatT}</h2>
