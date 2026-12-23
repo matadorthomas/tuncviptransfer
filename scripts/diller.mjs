@@ -15,6 +15,40 @@ const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://tuncviptransfer.com";
 const DILLER = ["de","ru","en","tr","no","sv","fi","da","zh","ja","ko","ar","es","fr","it","pt","ro","uk","lv","et","pl","zgh","nl","cs","lt","hu","sk","fa","sr","bg","kk"];
 const KOK_DIL = "de";
+// Arama sonuçlarında görünen <title>: her dilde gerçekten aranan ifade ("Antalya airport transfer") başta.
+// Listede olmayan dilde (zgh) sayfanın ana başlığı kullanılır.
+const BASLIK = {
+  de: "Flughafentransfer Antalya – privat & VIP",
+  ru: "Трансфер из аэропорта Анталии – VIP",
+  en: "Antalya Airport Transfer – Private VIP",
+  tr: "Antalya Havalimanı Transfer – Özel VIP",
+  no: "Flyplasstransport Antalya – privat VIP",
+  sv: "Flygplatstransfer Antalya – privat VIP",
+  fi: "Antalyan lentokenttäkuljetus – yksityinen VIP",
+  da: "Lufthavnstransfer Antalya – privat VIP",
+  zh: "安塔利亚机场接送 – VIP专车",
+  ja: "アンタルヤ空港送迎 – 専用VIP車",
+  ko: "안탈리아 공항 픽업 – 전용 VIP 차량",
+  ar: "نقل من مطار أنطاليا إلى الفندق – VIP خاص",
+  es: "Traslado aeropuerto de Antalya – VIP privado",
+  fr: "Transfert aéroport Antalya – VIP privé",
+  it: "Transfer aeroporto Antalya – VIP privato",
+  pt: "Transfer aeroporto de Antalya – VIP privado",
+  ro: "Transfer aeroport Antalya – VIP privat",
+  uk: "Трансфер з аеропорту Анталії – VIP",
+  lv: "Transfērs no Antālijas lidostas – privāts VIP",
+  et: "Antalya lennujaama transfeer – privaatne VIP",
+  pl: "Transfer z lotniska Antalya – prywatny VIP",
+  nl: "Transfer luchthaven Antalya – privé & VIP",
+  cs: "Transfer z letiště Antalya – soukromý VIP",
+  lt: "Pervežimas iš Antalijos oro uosto – VIP",
+  hu: "Antalya reptéri transzfer – privát VIP",
+  sk: "Transfer z letiska Antalya – súkromný VIP",
+  fa: "ترانسفر فرودگاه آنتالیا – VIP اختصاصی",
+  sr: "Transfer sa aerodroma Antalija – privatni VIP",
+  bg: "Трансфер от летище Анталия – частен VIP",
+  kk: "Анталья әуежайынан трансфер – жеке VIP",
+};
 const PAYLASIM = { src: SITE + "/assets/paylasim.jpg", w: 1200, h: 630 };
 
 const oku = f => fs.readFileSync(path.join(KOK, f), "utf8");
@@ -49,7 +83,7 @@ function metin(l, k) {
 /* ---- <head> SEO bloğu ---- */
 function seoBlok(l, adres) {
   const tl = T[l];
-  const baslik = `${yalin(tl.hero_title)} | Tunç VIP Transfer`;
+  const baslik = `${BASLIK[l] || yalin(tl.hero_title)} | Tunç VIP Transfer`;
   const aciklama = kisalt(yalin(tl.hero_sub), 160);
   const alt = DILLER.filter(d => T[d]);
   const sss = [1, 2, 3, 4, 5].map(i => ({ q: yalin(metin(l, "q" + i)), a: yalin(metin(l, "a" + i)) })).filter(x => x.q && x.a);
