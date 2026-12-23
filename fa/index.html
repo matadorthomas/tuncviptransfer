@@ -1401,8 +1401,8 @@ document.querySelectorAll("#langs a").forEach(b=>b.onclick=()=>{store.set("lang"
 
 
 cFrom.set(items().find(i=>i.key==="AYT"));
-/* bölge sayfalarından gelen ?to=belek: varış yeri hazır seçilir */
-(()=>{const y=byId[new URLSearchParams(location.search).get("to")],i=y&&items().find(i=>i.key===y.id);if(i)cTo.set(i)})();
+/* bölge sayfalarından gelen ?to=belek (ve ?from=GZP): yerler hazır seçilir */
+[["from",cFrom],["to",cTo]].forEach(([k,c])=>{const y=byId[new URLSearchParams(location.search).get(k)],i=y&&items().find(i=>i.key===y.id);if(i)c.set(i)});
 applyLang(lang);
 document.querySelectorAll("#cursw button").forEach(b=>b.onclick=()=>setPB(b.dataset.c,true));
 setPB(PB);

@@ -276,6 +276,184 @@ export const BOLGELER = [
       waMesaj: "Здравствуйте! Хочу узнать о трансфере из аэропорта Анталии в Лару.",
     },
   },
+  {
+    id: "alanya", yol: "gazipasa-airport-transfer", hava: "GZP",
+    rota: [["GZP", "alanya"], ["GZP", "gazipasa"], ["GZP", "kargicak"], ["GZP", "mahmutlar"], ["GZP", "konakli"], ["GZP", "avsallar"], ["GZP", "side"], ["GZP", "AYT"]],
+    oteller: {
+      kargicak: [["Drita Hotel Resort & Spa"], ["Fortuna Resort & SPA", "Fortuna Resort & Spa"], ["Galaxy Beach Hotel"], ["Konak Seaside Resort"], ["The Lumos Deluxe Resort Hotel & Spa"], ["Utopia World Hotel"]],
+      mahmutlar: [["Campus Hill hotel", "Campus Hill Hotel"], ["Club Paradiso Hotel"], ["Dim Suit Hotel"], ["Green Life Hotel"], ["Sun Fire Beach Hotel"], ["World Star Beach Resort & Spa"]],
+      alanya: [["Grand Kaptan"], ["Grand Uysal"], ["Kaila Beach Hotel"], ["Kleopatra Beach Hotel"], ["Riviera Hotel"], ["White Gold Hotel & Spa"]],
+    },
+    tr: {
+      ad: "Gazipaşa Havalimanı", baslik: "Gazipaşa Havalimanı Transfer – Alanya'ya VIP", h1: "Gazipaşa Havalimanı <em>Alanya transfer</em>",
+      aciklama: "Gazipaşa-Alanya Havalimanı'ndan (GZP) Alanya, Mahmutlar, Kargıcak ve Side otellerine özel VIP transfer. Araç başı fiyat ve isim tabelasıyla karşılama.",
+      giris: "Uçağınız Gazipaşa'ya iniyorsa Alanya'ya yakınsınız. Şoförünüz sizi çıkışta isim tabelasıyla karşılar, doğrudan otelinize götürür.",
+      metinT: "Gazipaşa'dan Alanya'ya yol",
+      metin: ["Gazipaşa-Alanya Havalimanı (GZP), Alanya'nın doğusundadır. Şehir merkezine yaklaşık {km} km'dir ve yol D400 üzerinden sahil boyunca gider.", "Batıya doğru önce Kargıcak ve Mahmutlar, sonra Alanya merkez gelir. Konaklı, Avsallar ve Side merkezin diğer tarafındadır, bu yüzden mesafe ve fiyat artar.", "Gidiş ve dönüş uçuşlarınız farklı havalimanlarından olabilir. Gazipaşa'ya inip Antalya'dan dönüyorsanız iki yolculuğu tek mesajda yazabilirsiniz."],
+      sss: [["Gazipaşa Havalimanı Alanya arası kaç km?", "Alanya merkeze yaklaşık {km} km'dir. Mahmutlar ve Kargıcak daha yakındır."], ["Gazipaşa'dan Side'ye transfer var mı?", "Evet. Mesafe ve tahmini fiyat bu sayfadaki tabloda var."]],
+      waMesaj: "Merhaba! Gazipaşa Havalimanı'ndan transfer hakkında bilgi almak istiyorum.",
+    },
+    en: {
+      ad: "Gazipaşa Airport", baslik: "Gazipaşa Airport Transfer to Alanya – Private VIP", h1: "Gazipaşa Airport <em>to Alanya transfer</em>",
+      aciklama: "Private VIP transfer from Gazipaşa-Alanya Airport (GZP) to hotels in Alanya, Mahmutlar, Kargıcak and Side. Price per vehicle, name sign at arrivals.",
+      giris: "If you land at Gazipaşa, Alanya is close. Your driver meets you at the exit with a name sign and takes you straight to your hotel.",
+      metinT: "From Gazipaşa to Alanya",
+      metin: ["Gazipaşa-Alanya Airport (GZP) is east of Alanya. It is about {km} km from the city centre, and the route follows the D400 along the coast.", "Heading west you reach Kargıcak and Mahmutlar first, then central Alanya. Konaklı, Avsallar and Side are on the far side of the city, so the distance and price go up.", "Your flights don't have to use the same airport. If you land at Gazipaşa and fly home from Antalya, send us both trips in one message."],
+      sss: [["How far is Gazipaşa Airport from Alanya?", "It is about {km} km from central Alanya. Mahmutlar and Kargıcak are closer."], ["Can you drive us from Gazipaşa to Side?", "Yes. The distance and estimated price are in the table on this page."]],
+      waMesaj: "Hello! I would like information about a transfer from Gazipaşa Airport.",
+    },
+    de: {
+      ad: "Flughafen Gazipaşa", baslik: "Transfer Flughafen Gazipaşa – Alanya, privat & VIP", h1: "Transfer Flughafen Gazipaşa – <em>Alanya</em>",
+      aciklama: "Privater VIP-Transfer vom Flughafen Gazipaşa-Alanya (GZP) nach Alanya, Mahmutlar, Kargıcak und Side. Preis pro Fahrzeug, Empfang mit Namensschild.",
+      giris: "Wenn Sie in Gazipaşa landen, ist es nach Alanya nicht weit. Ihr Fahrer empfängt Sie am Ausgang mit Namensschild und bringt Sie direkt ins Hotel.",
+      metinT: "Von Gazipaşa nach Alanya",
+      metin: ["Der Flughafen Gazipaşa-Alanya (GZP) liegt östlich von Alanya. Bis ins Stadtzentrum sind es etwa {km} km, die Strecke führt über die D400 an der Küste entlang.", "In Richtung Westen kommen zuerst Kargıcak und Mahmutlar, dann das Zentrum von Alanya. Konaklı, Avsallar und Side liegen auf der anderen Seite der Stadt, deshalb sind Strecke und Preis dort höher.", "Hin- und Rückflug müssen nicht über denselben Flughafen gehen. Wenn Sie in Gazipaşa landen und ab Antalya zurückfliegen, schreiben Sie uns beide Fahrten in einer Nachricht."],
+      sss: [["Wie weit ist der Flughafen Gazipaşa von Alanya entfernt?", "Bis ins Zentrum von Alanya sind es etwa {km} km. Mahmutlar und Kargıcak liegen näher."], ["Fahren Sie auch von Gazipaşa nach Side?", "Ja. Entfernung und Richtpreis finden Sie in der Tabelle auf dieser Seite."]],
+      waMesaj: "Hallo! Ich hätte gern Informationen zum Transfer ab Flughafen Gazipaşa.",
+    },
+    ru: {
+      ad: "Аэропорт Газипаша", baslik: "Трансфер из аэропорта Газипаша в Аланью – VIP", h1: "Трансфер из аэропорта Газипаша <em>в Аланью</em>",
+      aciklama: "Индивидуальный VIP-трансфер из аэропорта Газипаша-Аланья (GZP) в Аланью, Махмутлар, Каргыджак и Сиде. Цена за автомобиль, встреча с табличкой.",
+      giris: "Если вы прилетаете в Газипашу, до Аланьи недалеко. Водитель встретит вас на выходе с табличкой и отвезёт прямо в отель.",
+      metinT: "Дорога из Газипаши в Аланью",
+      metin: ["Аэропорт Газипаша-Аланья (GZP) находится восточнее Аланьи. До центра города около {km} км, дорога идёт по трассе D400 вдоль побережья.", "По пути на запад сначала будут Каргыджак и Махмутлар, затем центр Аланьи. Конаклы, Авсаллар и Сиде расположены по другую сторону города, поэтому расстояние и цена выше.", "Прилёт и вылет могут быть из разных аэропортов. Если вы прилетаете в Газипашу, а улетаете из Анталии, напишите нам об обеих поездках в одном сообщении."],
+      sss: [["Сколько километров от аэропорта Газипаша до Аланьи?", "До центра Аланьи около {km} км. Махмутлар и Каргыджак ближе."], ["Можно ли заказать трансфер из Газипаши в Сиде?", "Да. Расстояние и примерная цена указаны в таблице на этой странице."]],
+      waMesaj: "Здравствуйте! Хочу узнать о трансфере из аэропорта Газипаша.",
+    },
+  },
+  {
+    id: "kas", yol: "kas-kalkan-transfer",
+    rota: [["AYT", "kas"], ["AYT", "kalkan"], ["DLM", "kas"], ["DLM", "kalkan"], ["AYT", "demre"], ["AYT", "finike"], ["kas", "kalkan"]],
+    oteller: {
+      kas: [["Amphora Hotel"], ["Aysima Hotel"], ["Doria Hotel Yacht Club"], ["Hera Otel", "Hera Hotel"], ["Hideaway Hotel"], ["Hotel Club Phellos"], ["KAŞ Marin Hotel", "Kaş Marin Hotel"], ["KAŞ Peninsula Gardens Otel", "Kaş Peninsula Gardens"]],
+      kalkan: [["Dardanos Hotel"], ["Kalkan Regency Otel", "Kalkan Regency"], ["Kalkan Suites Hotel"], ["Likya Residence Hotel & Spa"], ["Patara Beach Hotel"], ["The Rhapsody Hotel"]],
+      demre: [["Andriake Beach club hotel", "Andriake Beach Club Hotel"], ["Barut Hotels Demre Resort Spa"], ["Coronas Resort Hotel"], ["ELA Myra Resort Hotel", "Ela Myra Resort Hotel"], ["Hotel Kekova"]],
+    },
+    tr: {
+      ad: "Kaş ve Kalkan", baslik: "Kaş ve Kalkan Transfer – Havalimanından VIP", h1: "Antalya Havalimanı <em>Kaş ve Kalkan transfer</em>",
+      aciklama: "Antalya ve Dalaman havalimanlarından Kaş, Kalkan ve Demre'ye özel VIP transfer. Otel ve villalara kapıya kadar, araç başı fiyat ve uçuş takibi.",
+      giris: "Kaş ve Kalkan iki havalimanının arasındadır ve yol uzundur. Deri koltuklu Mercedes-Benz VIP aracınız sizi alır, aktarma yapmadan kapıya kadar götürür.",
+      metinT: "Antalya mı, Dalaman mı?",
+      metin: ["Kaş, Antalya Havalimanı'na yaklaşık {km} km, Dalaman Havalimanı'na yaklaşık {dlm} km uzaktadır. Kalkan, Kaş'ın batısında olduğu için Dalaman'a daha da yakındır. Biletinizi almadan önce iki transfer fiyatını karşılaştırın.", "Antalya tarafından gelirken D400 Finike ve Demre'den geçer. Yolun bir bölümü denize paralel ve virajlıdır. Mola isterseniz şoförünüze söylemeniz yeterli.", "Kalkan'da konaklamaların çoğu villadır. Villanızın adı hesaplayıcıda yoksa konumunu WhatsApp'tan gönderin."],
+      sss: [["Kaş'a hangi havalimanı daha yakın?", "Dalaman yaklaşık {dlm} km, Antalya yaklaşık {km} km uzaktadır. İki havalimanından da transfer yapıyoruz."], ["Villaya kadar götürüyor musunuz?", "Evet. Rezervasyonda villanın konumunu WhatsApp'tan gönderin."]],
+      waMesaj: "Merhaba! Havalimanından Kaş / Kalkan'a transfer hakkında bilgi almak istiyorum.",
+    },
+    en: {
+      ad: "Kaş & Kalkan", baslik: "Kaş & Kalkan Airport Transfer – Private VIP", h1: "Airport transfer to <em>Kaş and Kalkan</em>",
+      aciklama: "Private VIP transfer from Antalya and Dalaman airports to Kaş, Kalkan and Demre. Door to door to hotels and villas, price per vehicle, flight tracking.",
+      giris: "Kaş and Kalkan lie between two airports, and the drive is long. A Mercedes-Benz VIP vehicle with leather seats takes you door to door with no changes.",
+      metinT: "Antalya or Dalaman airport?",
+      metin: ["Kaş is about {km} km from Antalya Airport and about {dlm} km from Dalaman Airport. Kalkan is west of Kaş, so it is even closer to Dalaman. Compare both transfer prices before you book your flight.", "Coming from Antalya, the D400 passes Finike and Demre. Part of the road runs beside the sea and has plenty of bends. If you'd like a break, just tell your driver.", "Many visitors to Kalkan stay in villas. If yours isn't in the calculator, send us its location on WhatsApp."],
+      sss: [["Which airport is closer to Kaş?", "Dalaman is about {dlm} km away and Antalya about {km} km. We drive from both airports."], ["Do you drop off at villas?", "Yes. Send us the villa's location on WhatsApp when you book."]],
+      waMesaj: "Hello! I would like information about an airport transfer to Kaş / Kalkan.",
+    },
+    de: {
+      ad: "Kaş & Kalkan", baslik: "Flughafentransfer nach Kaş & Kalkan – privat & VIP", h1: "Flughafentransfer nach <em>Kaş und Kalkan</em>",
+      aciklama: "Privater VIP-Transfer von den Flughäfen Antalya und Dalaman nach Kaş, Kalkan und Demre. Bis vor die Tür von Hotel oder Villa, Preis pro Fahrzeug.",
+      giris: "Kaş und Kalkan liegen zwischen zwei Flughäfen, und die Fahrt ist lang. Ein Mercedes-Benz VIP-Fahrzeug mit Ledersitzen bringt Sie ohne Umsteigen bis vor die Tür.",
+      metinT: "Flughafen Antalya oder Dalaman?",
+      metin: ["Kaş ist etwa {km} km vom Flughafen Antalya und etwa {dlm} km vom Flughafen Dalaman entfernt. Kalkan liegt westlich von Kaş und damit noch näher an Dalaman. Vergleichen Sie beide Transferpreise, bevor Sie den Flug buchen.", "Von Antalya aus führt die D400 über Finike und Demre. Ein Teil der Straße verläuft kurvenreich direkt am Meer. Wenn Sie eine Pause möchten, sagen Sie es einfach Ihrem Fahrer.", "In Kalkan wohnen viele Gäste in Villen. Falls Ihre Villa nicht im Rechner steht, schicken Sie uns den Standort per WhatsApp."],
+      sss: [["Welcher Flughafen liegt näher an Kaş?", "Dalaman ist etwa {dlm} km entfernt, Antalya etwa {km} km. Wir fahren von beiden Flughäfen."], ["Bringen Sie uns bis zur Villa?", "Ja. Schicken Sie uns bei der Buchung den Standort der Villa per WhatsApp."]],
+      waMesaj: "Hallo! Ich hätte gern Informationen zum Flughafentransfer nach Kaş / Kalkan.",
+    },
+    ru: {
+      ad: "Каш и Калкан", baslik: "Трансфер из аэропорта в Каш и Калкан – VIP", h1: "Трансфер из аэропорта <em>в Каш и Калкан</em>",
+      aciklama: "Индивидуальный VIP-трансфер из аэропортов Анталии и Даламана в Каш, Калкан и Демре. До дверей отеля или виллы, цена за автомобиль.",
+      giris: "Каш и Калкан находятся между двумя аэропортами, и дорога неблизкая. Mercedes-Benz VIP с кожаными сиденьями довезёт вас до дверей без пересадок.",
+      metinT: "Аэропорт Анталии или Даламана?",
+      metin: ["От аэропорта Анталии до Каша около {km} км, от аэропорта Даламан около {dlm} км. Калкан расположен западнее Каша, поэтому до Даламана от него ещё ближе. Сравните цены обоих трансферов до покупки билета.", "Из Анталии трасса D400 проходит через Финике и Демре. Часть дороги идёт вдоль моря, там много поворотов. Если захотите остановиться, просто скажите водителю.", "В Калкане многие гости живут на виллах. Если вашей виллы нет в калькуляторе, пришлите её геопозицию в WhatsApp."],
+      sss: [["Какой аэропорт ближе к Кашу?", "До Даламана около {dlm} км, до Анталии около {km} км. Мы работаем с обоими аэропортами."], ["Довозите ли вы до виллы?", "Да. При бронировании пришлите геопозицию виллы в WhatsApp."]],
+      waMesaj: "Здравствуйте! Хочу узнать о трансфере из аэропорта в Каш / Калкан.",
+    },
+  },
+  {
+    id: "olympos", yol: "olympos-cirali-transfer",
+    rota: [["AYT", "olympos"], ["kaleici", "olympos"], ["kemer", "olympos"], ["tekirova", "olympos"], ["olympos", "kas"], ["DLM", "olympos"]],
+    oteller: {
+      olympos: [["Aida Hotel"], ["Canada Hotel"], ["Captain Eudemos Bungalows"], ["Hotel Odile"], ["Izgen Bungalows Çıralı"], ["Olympos Lodge"], ["Olympos Oase Hotel"]],
+      tekirova: [["Gural Premier Tekirova", "Güral Premier Tekirova"], ["Nirvana Dolce Vita"], ["Phaselis Rose"], ["Rai Premium Tekirova"], ["Rixos Tekirova"]],
+    },
+    tr: {
+      ad: "Olimpos ve Çıralı", baslik: "Olimpos ve Çıralı Transfer – Antalya Havalimanı", h1: "Antalya Havalimanı <em>Olimpos ve Çıralı transfer</em>",
+      aciklama: "Antalya Havalimanı'ndan Olimpos, Çıralı ve Adrasan'daki pansiyon, bungalov ve otellere özel VIP transfer. Araç başı fiyat ve isim tabelası.",
+      giris: "Olimpos ve Çıralı ana yoldan aşağıda, sahildedir. Aktarma ve bavul taşıma derdi olmadan havalimanından pansiyonunuza kadar gelirsiniz.",
+      metinT: "Olimpos mu, Çıralı mı?",
+      metin: ["İkisi aynı sahili paylaşır ama ayrı yollardan inilir. D400'den Olimpos ve Çıralı için farklı sapaklar vardır, bu yüzden rezervasyonda hangi tarafta kaldığınızı yazın.", "Antalya Havalimanı'ndan yaklaşık {km} km'dir. Yol şehri geçer, Kemer ve Tekirova'dan sonra dağ tarafına döner ve son bölümde sahile iner.", "Adrasan daha güneydedir ve kendi yolu vardır. Konaklama yeriniz oradaysa adını veya konumunu gönderin, kesin fiyatı ona göre onaylayalım."],
+      sss: [["Antalya Havalimanı Olimpos arası kaç km?", "Yaklaşık {km} km'dir. Yol süresi Antalya trafiğine göre değişir."], ["Adrasan'a da gidiyor musunuz?", "Evet. Konaklama yerinizi WhatsApp'tan gönderin, kesin fiyatı onaylayalım."]],
+      waMesaj: "Merhaba! Havalimanından Olimpos / Çıralı'ya transfer hakkında bilgi almak istiyorum.",
+    },
+    en: {
+      ad: "Olympos & Çıralı", baslik: "Antalya Airport to Olympos & Çıralı – VIP Transfer", h1: "Antalya Airport to <em>Olympos and Çıralı</em>",
+      aciklama: "Private VIP transfer from Antalya Airport to guesthouses, bungalows and hotels in Olympos, Çıralı and Adrasan. Price per vehicle, name sign.",
+      giris: "Olympos and Çıralı sit on the coast, well below the main road. We take you from the airport to your guesthouse with no changes and no dragging suitcases.",
+      metinT: "Olympos or Çıralı?",
+      metin: ["They share the same beach but are reached by separate roads. Each has its own turn-off from the D400, so tell us which side you're staying on when you book.", "It is about {km} km from Antalya Airport. The route crosses the city, passes Kemer and Tekirova, turns towards the mountains and then drops down to the coast.", "Adrasan is further south and has its own road. If you're staying there, send us the name or location and we'll confirm the exact price."],
+      sss: [["How far is Olympos from Antalya Airport?", "It is about {km} km. Journey time depends on traffic in Antalya."], ["Do you also drive to Adrasan?", "Yes. Send us your accommodation on WhatsApp and we'll confirm the exact price."]],
+      waMesaj: "Hello! I would like information about an airport transfer to Olympos / Çıralı.",
+    },
+    de: {
+      ad: "Olympos & Çıralı", baslik: "Transfer Flughafen Antalya – Olympos & Çıralı, VIP", h1: "Transfer Flughafen Antalya – <em>Olympos und Çıralı</em>",
+      aciklama: "Privater VIP-Transfer vom Flughafen Antalya zu Pensionen, Bungalows und Hotels in Olympos, Çıralı und Adrasan. Preis pro Fahrzeug, Namensschild.",
+      giris: "Olympos und Çıralı liegen an der Küste, ein gutes Stück unterhalb der Hauptstraße. Wir bringen Sie vom Flughafen bis zur Pension, ohne Umsteigen und Kofferschleppen.",
+      metinT: "Olympos oder Çıralı?",
+      metin: ["Beide teilen sich denselben Strand, sind aber über getrennte Straßen erreichbar. Von der D400 gibt es jeweils eine eigene Abzweigung. Schreiben Sie uns deshalb bei der Buchung, auf welcher Seite Sie wohnen.", "Vom Flughafen Antalya sind es etwa {km} km. Die Strecke führt durch die Stadt, an Kemer und Tekirova vorbei, dann in Richtung Berge und zuletzt hinunter zur Küste.", "Adrasan liegt weiter südlich und hat eine eigene Zufahrt. Wenn Sie dort wohnen, schicken Sie uns Namen oder Standort, dann bestätigen wir den genauen Preis."],
+      sss: [["Wie weit ist Olympos vom Flughafen Antalya entfernt?", "Etwa {km} km. Die Fahrzeit hängt vom Verkehr in Antalya ab."], ["Fahren Sie auch nach Adrasan?", "Ja. Schicken Sie uns Ihre Unterkunft per WhatsApp, dann bestätigen wir den genauen Preis."]],
+      waMesaj: "Hallo! Ich hätte gern Informationen zum Flughafentransfer nach Olympos / Çıralı.",
+    },
+    ru: {
+      ad: "Олимпос и Чиралы", baslik: "Трансфер из аэропорта Анталии: Олимпос и Чиралы", h1: "Трансфер из аэропорта Анталии <em>в Олимпос и Чиралы</em>",
+      aciklama: "Индивидуальный VIP-трансфер из аэропорта Анталии в пансионы, бунгало и отели Олимпоса, Чиралы и Адрасана. Цена за автомобиль, табличка.",
+      giris: "Олимпос и Чиралы лежат на побережье, заметно ниже главной дороги. Мы довезём вас из аэропорта до пансиона без пересадок и долгого пути с чемоданами.",
+      metinT: "Олимпос или Чиралы?",
+      metin: ["У них общий пляж, но подъезжают к ним по разным дорогам. С трассы D400 туда ведут отдельные повороты, поэтому при бронировании напишите, на какой стороне вы живёте.", "От аэропорта Анталии около {km} км. Дорога проходит через город, мимо Кемера и Текировы, затем уходит в сторону гор и в конце спускается к морю.", "Адрасан находится южнее, к нему ведёт своя дорога. Если вы живёте там, пришлите название или геопозицию, и мы подтвердим точную цену."],
+      sss: [["Сколько километров от аэропорта Анталии до Олимпоса?", "Около {km} км. Время в пути зависит от пробок в Анталии."], ["Ездите ли вы в Адрасан?", "Да. Пришлите название жилья в WhatsApp, и мы подтвердим точную цену."]],
+      waMesaj: "Здравствуйте! Хочу узнать о трансфере из аэропорта в Олимпос / Чиралы.",
+    },
+  },
+  {
+    id: "kaleici", yol: "antalya-kaleici-transfer",
+    rota: [["AYT", "kaleici"], ["AYT", "konyaalti"], ["kaleici", "lara"], ["kaleici", "belek"], ["kaleici", "kemer"], ["kaleici", "side"], ["GZP", "kaleici"]],
+    oteller: {
+      kaleici: [["Alp Paşa Hotel"], ["Best Western Plus Khan Hotel"], ["Castle Inn Boutique Hotel"], ["Mediterra Art Hotel"], ["Özkaymak Falez Hotel"], ["Rixos Downtown Antalya Hotel"], ["Ruin Adalia Hotel"], ["Tuvana Hotel"], ["Villa Citronella Hotel"]],
+      konyaalti: [["Four Hills Hotel"], ["Golden World Suite Hotel"], ["Mercure Hotel Antalya Konyaalti", "Mercure Antalya Konyaaltı"], ["Olbia Residence Hotel"], ["Opera Boutique Hotel"]],
+    },
+    tr: {
+      ad: "Antalya Merkez ve Kaleiçi", baslik: "Antalya Havalimanı Şehir Merkezi ve Kaleiçi Transfer", h1: "Antalya Havalimanı <em>Kaleiçi ve şehir merkezi transfer</em>",
+      aciklama: "Antalya Havalimanı'ndan Kaleiçi, şehir merkezi ve Konyaaltı otellerine özel VIP transfer. Araç başı fiyat, isim tabelası ve uçuş takibi.",
+      giris: "Şehir otelleri havalimanına yakındır. Taksi aramak yerine sizi isminizle bekleyen özel aracınıza binip doğrudan otelinize gidersiniz.",
+      metinT: "Kaleiçi'nde otele nasıl ulaşılır?",
+      metin: ["Kaleiçi, Antalya'nın surlarla çevrili eski şehridir. Sokakları dardır ve bazı bölümlerine araç girişi sınırlıdır.", "Oteliniz böyle bir sokaktaysa en yakın iniş noktasını WhatsApp'tan önceden belirleriz. Hadrian Kapısı ve Saat Kulesi çevresi, eski şehrin kenarındaki bilinen noktalardır.", "Kaleiçi havalimanına yaklaşık {km} km'dir. Konyaaltı ise şehrin batı tarafındadır, bu yüzden mesafe biraz artar."],
+      sss: [["Antalya Havalimanı Kaleiçi arası kaç km?", "Yaklaşık {km} km'dir. Yol süresi şehir trafiğine göre değişir."], ["Şehir merkezinden Belek, Side veya Kemer'e transfer var mı?", "Evet. Mesafe ve tahmini fiyatlar bu sayfadaki tabloda var."]],
+      waMesaj: "Merhaba! Havalimanından Antalya merkeze / Kaleiçi'ne transfer hakkında bilgi almak istiyorum.",
+    },
+    en: {
+      ad: "Antalya city & Old Town", baslik: "Antalya Airport to City Centre & Old Town – Transfer", h1: "Antalya Airport to <em>Old Town and city centre</em>",
+      aciklama: "Private VIP transfer from Antalya Airport to hotels in the Old Town (Kaleiçi), city centre and Konyaaltı. Price per vehicle, name sign, flight tracking.",
+      giris: "City hotels are close to the airport. Instead of looking for a taxi, you step into a private vehicle that is waiting with your name and go straight to your hotel.",
+      metinT: "Reaching your hotel in the Old Town",
+      metin: ["Kaleiçi is Antalya's walled old town. Its streets are narrow, and vehicle access is restricted in some parts.", "If your hotel is on one of those streets, we agree on the nearest drop-off point with you on WhatsApp beforehand. Hadrian's Gate and the Clock Tower are well-known landmarks on the edge of the old town.", "Kaleiçi is about {km} km from the airport. Konyaaltı is on the western side of the city, so it is a little further."],
+      sss: [["How far is Antalya Old Town from the airport?", "It is about {km} km. Journey time depends on city traffic."], ["Can you drive us from the city to Belek, Side or Kemer?", "Yes. The distances and estimated prices are in the table on this page."]],
+      waMesaj: "Hello! I would like information about a transfer from Antalya Airport to the city centre / Old Town.",
+    },
+    de: {
+      ad: "Antalya Zentrum & Altstadt", baslik: "Transfer Flughafen Antalya – Zentrum & Altstadt", h1: "Transfer Flughafen Antalya – <em>Altstadt und Zentrum</em>",
+      aciklama: "Privater VIP-Transfer vom Flughafen Antalya zu Hotels in der Altstadt (Kaleiçi), im Zentrum und in Konyaaltı. Preis pro Fahrzeug, Namensschild.",
+      giris: "Die Stadthotels liegen nah am Flughafen. Statt ein Taxi zu suchen, steigen Sie in ein privates Fahrzeug, das mit Ihrem Namen auf Sie wartet, und fahren direkt ins Hotel.",
+      metinT: "So kommen Sie zum Hotel in der Altstadt",
+      metin: ["Kaleiçi ist die von Mauern umgebene Altstadt von Antalya. Die Gassen sind eng, und in manche Bereiche dürfen Fahrzeuge nur eingeschränkt.", "Liegt Ihr Hotel in einer solchen Gasse, vereinbaren wir vorab per WhatsApp den nächstgelegenen Ausstiegspunkt. Das Hadrianstor und der Uhrturm sind bekannte Orientierungspunkte am Rand der Altstadt.", "Vom Flughafen bis Kaleiçi sind es etwa {km} km. Konyaaltı liegt im Westen der Stadt und ist daher etwas weiter entfernt."],
+      sss: [["Wie weit ist die Altstadt von Antalya vom Flughafen entfernt?", "Etwa {km} km. Die Fahrzeit hängt vom Stadtverkehr ab."], ["Fahren Sie auch von der Stadt nach Belek, Side oder Kemer?", "Ja. Entfernungen und Richtpreise finden Sie in der Tabelle auf dieser Seite."]],
+      waMesaj: "Hallo! Ich hätte gern Informationen zum Transfer vom Flughafen Antalya ins Zentrum / in die Altstadt.",
+    },
+    ru: {
+      ad: "Анталья, центр и Калеичи", baslik: "Трансфер из аэропорта Анталии в центр и Калеичи", h1: "Трансфер из аэропорта Анталии <em>в центр и Калеичи</em>",
+      aciklama: "Индивидуальный VIP-трансфер из аэропорта Анталии в отели Старого города (Калеичи), центра и Коньяалты. Цена за автомобиль, встреча с табличкой.",
+      giris: "Городские отели расположены близко к аэропорту. Вместо поиска такси вы садитесь в личный автомобиль, который ждёт вас с табличкой, и едете прямо в отель.",
+      metinT: "Как добраться до отеля в Старом городе",
+      metin: ["Калеичи – старый город Анталии, окружённый крепостными стенами. Улицы здесь узкие, и въезд в некоторые части ограничен.", "Если ваш отель стоит на такой улице, мы заранее согласуем в WhatsApp ближайшее место высадки. Ворота Адриана и Часовая башня – известные ориентиры на краю Старого города.", "От аэропорта до Калеичи около {km} км. Коньяалты находится на западе города, поэтому до него немного дальше."],
+      sss: [["Сколько километров от аэропорта до Старого города Анталии?", "Около {km} км. Время в пути зависит от городских пробок."], ["Можно ли доехать из города в Белек, Сиде или Кемер?", "Да. Расстояния и примерные цены указаны в таблице на этой странице."]],
+      waMesaj: "Здравствуйте! Хочу узнать о трансфере из аэропорта Анталии в центр / Калеичи.",
+    },
+  },
 ];
 
 const DIL_AD = { tr: ["🇹🇷", "Türkçe"], en: ["🇬🇧", "English"], de: ["🇩🇪", "Deutsch"], ru: ["🇷🇺", "Русский"] };
@@ -362,11 +540,11 @@ export function bolgeSayfalari({ PLACES, HOTELS, CONFIG, KUR, SITE, PAYLASIM, ba
     const url = l => `${SITE}/${l}/${b.yol}/`;
     const alt = [...dilleri(b).map(l => [l, url(l)]), ["x-default", url(b.en ? "en" : dilleri(b)[0])]];
     for (const l of dilleri(b)) {
-      const o = ORTAK[l], m = b[l], adres = url(l), anaKm = km("AYT", b.id), n = CONFIG.KALABALIK.KISI_UST;
-      const deg = { a: b.sure?.[0], b: b.sure?.[1], km: anaKm, gzp: km("GZP", b.id), n };
+      const o = ORTAK[l], m = b[l], adres = url(l), hava = b.hava || "AYT", anaKm = km(hava, b.id), n = CONFIG.KALABALIK.KISI_UST;
+      const deg = { a: b.sure?.[0], b: b.sure?.[1], km: anaKm, gzp: km("GZP", b.id), dlm: km("DLM", b.id), n };
       const kisiYaz = s => esc(s).replace("{n}", `<span data-kisi>${n}</span>`);
       const fiyat = (d, k) => { const p = fiyatYaz(fiyatHesap(d, k, C), C, KUR, l); return `<span class="f" data-km="${d}" data-k="${k ? 1 : 0}"><b>${p[0]}</b><small>${p[1]}</small></span>`; };
-      const wa = `https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(m.waMesaj)}`, hesap = `/${l}/?to=${b.id}#calc`;
+      const wa = `https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(m.waMesaj)}`, hesap = `/${l}/?${b.hava ? `from=${b.hava}&amp;` : ""}to=${b.id}#calc`;
       const baslik = `${m.baslik} | Tunç VIP Transfer`;
       const sss = [...m.sss, ...o.sss].map(([q, a]) => [q, dol(a, deg)]);
       const ld = { "@context": "https://schema.org", "@graph": [
@@ -450,7 +628,7 @@ ${b.rota.map(([x, y]) => { const d = km(x, y), ad = i => esc(yer[i].n[l] || yer[
 </tbody></table></div><p class="tnote">${kisiYaz(o.fiyatN)}</p></div></section>
 <section class="sec soft"><div class="wrap metin"><h2 class="sh">${esc(m.metinT)}</h2>${m.metin.map(p => `<p>${esc(dol(p, deg))}</p>`).join("")}</div></section>
 <section class="sec"><div class="wrap"><h2 class="sh">${o.otelT}</h2><p class="sp">${o.otelP}</p>
-<div class="ot">${Object.entries(b.oteller).map(([r, h]) => `<div><h3>${esc(yer[r].n[l] || yer[r].n.tr)} <span>AYT · ${km("AYT", r)} ${l === "ru" ? "км" : "km"}</span></h3><ul>${h.map(([ad, g]) => `<li>${esc(g || ad)}</li>`).join("")}</ul></div>`).join("")}</div></div></section>
+<div class="ot">${Object.entries(b.oteller).map(([r, h]) => `<div><h3>${esc(yer[r].n[l] || yer[r].n.tr)} <span>${hava} · ${km(hava, r)} ${l === "ru" ? "км" : "km"}</span></h3><ul>${h.map(([ad, g]) => `<li>${esc(g || ad)}</li>`).join("")}</ul></div>`).join("")}</div></div></section>
 <section class="sec soft"><div class="wrap"><h2 class="sh">${o.nasilT}</h2><div class="steps">${o.nasil.map(([t, p]) => `<div class="step"><h3>${esc(t)}</h3><p>${esc(p)}</p></div>`).join("")}</div></div></section>
 <section class="sec" id="faq"><div class="wrap faqw"><div class="ce">FAQ</div><h2 class="sh">${o.sssT}</h2>
 <div class="faq">${sss.map(([q, a], i) => `<details${i ? "" : " open"}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>

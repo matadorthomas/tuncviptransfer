@@ -594,7 +594,7 @@ tr:last-child td{border-bottom:0}
     <tbody id="rtable"></tbody>
   </table></div>
   <p class="tnote" id="tnote"></p>
-  <p class="blinks"><!--BOLGE--><a class="blink" href="/de/belek-transfer/">Belek Transfer</a><a class="blink" href="/de/side-transfer/">Side Transfer</a><a class="blink" href="/de/alanya-transfer/">Alanya Transfer</a><a class="blink" href="/de/kemer-transfer/">Kemer Transfer</a><a class="blink" href="/de/lara-transfer/">Lara Transfer</a><!--/BOLGE--></p>
+  <p class="blinks"><!--BOLGE--><a class="blink" href="/de/belek-transfer/">Belek Transfer</a><a class="blink" href="/de/side-transfer/">Side Transfer</a><a class="blink" href="/de/alanya-transfer/">Alanya Transfer</a><a class="blink" href="/de/kemer-transfer/">Kemer Transfer</a><a class="blink" href="/de/lara-transfer/">Lara Transfer</a><a class="blink" href="/de/gazipasa-airport-transfer/">Flughafen Gazipaşa Transfer</a><a class="blink" href="/de/kas-kalkan-transfer/">Kaş & Kalkan Transfer</a><a class="blink" href="/de/olympos-cirali-transfer/">Olympos & Çıralı Transfer</a><a class="blink" href="/de/antalya-kaleici-transfer/">Antalya Zentrum & Altstadt Transfer</a><!--/BOLGE--></p>
 </div></section>
 
 <section class="sec soft"><div class="wrap">
@@ -1401,8 +1401,8 @@ document.querySelectorAll("#langs a").forEach(b=>b.onclick=()=>{store.set("lang"
 
 
 cFrom.set(items().find(i=>i.key==="AYT"));
-/* bölge sayfalarından gelen ?to=belek: varış yeri hazır seçilir */
-(()=>{const y=byId[new URLSearchParams(location.search).get("to")],i=y&&items().find(i=>i.key===y.id);if(i)cTo.set(i)})();
+/* bölge sayfalarından gelen ?to=belek (ve ?from=GZP): yerler hazır seçilir */
+[["from",cFrom],["to",cTo]].forEach(([k,c])=>{const y=byId[new URLSearchParams(location.search).get(k)],i=y&&items().find(i=>i.key===y.id);if(i)c.set(i)});
 applyLang(lang);
 document.querySelectorAll("#cursw button").forEach(b=>b.onclick=()=>setPB(b.dataset.c,true));
 setPB(PB);
