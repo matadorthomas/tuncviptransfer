@@ -189,7 +189,7 @@ for (const l of DILLER) {
 const bakimBlok = html.slice(html.indexOf("<!-- Yayın dışı (bakım)"), html.indexOf("<!--SEO-->")).trim();
 if (!bakimBlok.startsWith("<!--")) throw new Error("bakım bloğu bulunamadı");
 // Ön fiyatlar için yedek kur kullanılır (her gün yeniden üretim olmasın); sayfa açılınca kur.json'dan yenilenir
-const bolgeler = bolgeSayfalari({ PLACES, HOTELS, CONFIG, KUR: CONFIG.KUR_YEDEK, SITE, PAYLASIM, bakimBlok, esc, ogLoc });
+const bolgeler = bolgeSayfalari({ PLACES, HOTELS, CONFIG, KUR: CONFIG.KUR_YEDEK, SITE, PAYLASIM, bakimBlok, esc, ogLoc, metin, dilSayfa: l => oku(`${l}/index.html`) });
 for (const b of bolgeler) yaz(b.yol, b.html);
 
 /* ---- sitemap.xml ve robots.txt ---- */
