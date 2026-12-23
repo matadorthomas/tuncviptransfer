@@ -2,15 +2,27 @@
 """TCMB günlük kurlarından EUR ve USD döviz satış kurunu alır, kur.json dosyasına yazar.
 Kaynak: https://www.tcmb.gov.tr/kurlar/today.xml (hafta içi ~15:30'da yayımlanır).
 Dosya yalnızca kur değiştiyse güncellenir; böylece gereksiz commit oluşmaz."""
-import json, sys, urllib.request
+import http.client, json, time, urllib.request
 import xml.etree.ElementTree as ET
 
 URL = "https://www.tcmb.gov.tr/kurlar/today.xml"
 OUT = "kur.json"
+WAITS = [10, 20, 30, 40, 50]  # bağlantı hatasında 5 kez daha dene (iş akışının 5 dk sınırına sığar)
 
 req = urllib.request.Request(URL, headers={"User-Agent": "kur-guncelleme/1.0"})
-with urllib.request.urlopen(req, timeout=30) as r:
-    root = ET.fromstring(r.read())
+
+def fetch():
+    for wait in WAITS + [None]:
+        try:
+            with urllib.request.urlopen(req, timeout=10) as r:
+                return r.read()
+        except (OSError, http.client.HTTPException) as e:  # ağ kesintisi, zaman aşımı, HTTP hatası
+            if wait is None:
+                raise
+            print(f"TCMB'ye ulaşılamadı ({e}); {wait} sn sonra yeniden denenecek", flush=True)
+            time.sleep(wait)
+
+root = ET.fromstring(fetch())
 
 def rate(code):
     c = root.find(f"Currency[@CurrencyCode='{code}']")
